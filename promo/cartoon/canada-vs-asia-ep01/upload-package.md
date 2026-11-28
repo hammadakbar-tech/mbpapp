@@ -54,9 +54,10 @@ Facts are checked against the CIA World Factbook, national statistics offices, N
 countryballs, canada vs asia, canada countryball, canada vs india, canada vs philippines, canada vs japan, canada vs korea, canada sorry, sorry meter, country comparison, geography facts, longest coastline, polandball, geoball wars
 ```
 
-**Thumbnails** (*Test & compare*):
+**Thumbnails** (*Test & compare*, all 3):
 - `thumbnails/thumb-A-canada-vs-asia.png`: Canada vs a wall of 10 Asian balls, "EPISODE 1".
 - `thumbnails/thumb-B-sorry-meter.png`: a shocked Canada with '"SORRY"' and "SORRY METER: ???".
+- `thumbnails/thumb-C-lost-to-india.png`: a shocked Canada next to an Asia Tour board with only "vs INDIA: L" shown, "LOST TO INDIA?!". A curiosity gap; the result comes in the first minute, so no spoiler.
 
 **Settings:**
 - not made for kids · Education · altered content No · location Canada;
