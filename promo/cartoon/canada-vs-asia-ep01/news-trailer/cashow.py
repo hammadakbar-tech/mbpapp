@@ -18,18 +18,23 @@ VO = {'au': ('en-AU-WilliamNeural', '+16%'), 'ca': ('en-CA-LiamNeural', '+14%')}
 # (kind, key, speaker / clip range, text / label)
 SEG = [('say', 'h1', 'au', "Canada! You fought ALL of Asia?!"),
        ('say', 'k1', 'ca', "Sorry! Only ten countries, eh."),
-       ('say', 'h2', 'au', "Only ten?! Did India go easy?"),
-       ('clip', 'c1', (46.24, 48.75), 'FLASHBACK: INDIA'),
-       ('say', 'k2', 'ca', "Sorry, cricket's not my thing."),
+       ('say', 'h2', 'au', "Did India go easy on you?"),
+       ('say', 'k2', 'ca', "Sorry… they've won five cricket World Cups."),
        ('say', 'h3', 'au', "And South Korea?"),
-       ('clip', 'c2', (224.98, 229.75), 'FLASHBACK: SOUTH KOREA'),
-       ('say', 'k3', 'ca', "Hey, a Canadian invented basketball!"),
-       ('say', 'h4', 'au', "So how many did you WIN?"),
-       ('say', 'k4', 'ca', "Sorry… can't say that on TV."),
+       ('say', 'k3', 'ca', "They have BTS. I have… Bieber. Sorry."),
+       ('say', 'h4', 'au', "Anything you DID win?"),
+       ('say', 'k4', 'ca', "Hey! A Canadian invented basketball!"),
+       ('say', 'h5', 'au', "So how many did you WIN?"),
+       ('say', 'k5', 'ca', "Sorry… can't say that on TV."),
        ('say', 'h6', 'au', "Ha! And how many sorries?"),
-       ('say', 'k5', 'ca', "Sorry, sorry… I lost count!"),
-       ('say', 'h5', 'au', "Full episode. Link below!")]
-TAIL = {'h1': 0.1, 'k1': 0.08, 'h2': 0.05, 'k2': 0.08, 'h3': 0.04, 'k3': 0.12, 'h4': 0.06, 'k4': 0.1, 'h6': 0.05, 'k5': 0.25, 'h5': 2.0}
+       ('say', 'k6', 'ca', "Sorry, sorry… I lost count!"),
+       ('say', 'h7', 'au', "Full episode. Link below!")]
+TAIL = {'h1': 0.1, 'k1': 0.08, 'h2': 0.05, 'k2': 0.1, 'h3': 0.04, 'k3': 0.12, 'h4': 0.05, 'k4': 0.12, 'h5': 0.06, 'k5': 0.1, 'h6': 0.05, 'k6': 0.25, 'h7': 2.0}
+# word -> emoji / slam that pops exactly when the word is spoken
+POPS = {'h1': [('asia', 'slam', 'ALL OF ASIA?!')], 'h2': [('india', 'ball', 'in')], 'k2': [('cricket', 'emoji', '🏏'), ('five', 'slam', '5 WORLD CUPS')],
+        'h3': [('korea', 'ball', 'kr')], 'k3': [('bts', 'emoji', '🎤'), ('bieber', 'emoji', '😬')], 'h4': [('win', 'emoji', '🤔')],
+        'k4': [('basketball', 'emoji', '🏀')], 'h5': [('win', 'slam', 'HOW MANY WINS?')], 'k5': [('tv', 'emoji', '📺')],
+        'h6': [('sorries', 'emoji', '🍁')], 'k6': [('count', 'emoji', '🤯')], 'h7': []}
 
 def tts(text, voice, rate, path):
     if os.path.exists(path + '.json'): return json.load(open(path + '.json'))
@@ -142,22 +147,22 @@ def studio(cr, t, s, segs):
     cr.save(); cr.rectangle(0, FY0, W, FY1 - FY0); cr.clip()
     # camera: wide on the first line, then cut to whoever speaks (alternating close-ups)
     who = s.get('who'); idx = [x['key'] for x in segs].index(s['key'])
-    if s['key'] in ('h1', 'h5', 'h6') or who is None: z, fx = 1.0, 540
+    if s['key'] in ('h1', 'h7') or who is None: z, fx = 1.0, 540
     elif who == 'au': z, fx = 1.35, 300
     else: z, fx = 1.35, 780
     z *= 1 + 0.04 * prog(t, s['t0'], s['t1']) + 0.10 * math.exp(-(t - s['t0']) * 9)   # punch-in on the cut, then slow push
     for a, b, x in s.get('words', []):                  # shake on the shouted words
-        if x.isupper() and len(x) > 1 or x.lower().startswith(('asia', 'india', 'korea', 'win')):
+        if x.isupper() and len(x) > 1 or x.lower().strip('?!.,…').startswith(('asia', 'india', 'korea', 'win', 'bts')):
             if a <= t < a + 0.25: k = (1 - (t - a) / 0.25); cr.translate(math.sin(t * 90) * 14 * k, math.cos(t * 70) * 10 * k); z *= 1 + 0.05 * k
     cr.translate(540, 900); cr.scale(z, z); cr.translate(-fx, -900)
     skyline(cr, t)
     # host desk + couch
     cr.set_source_rgb(0.55, 0.12, 0.2); rrect(cr, 600, 1120, 470, 140, 50); cr.fill(); rrect(cr, 620, 1040, 70, 220, 30); cr.fill(); rrect(cr, 990, 1040, 70, 220, 30); cr.fill()
     ea = talking(t, s) if who == 'au' else 0; ec = talking(t, s) if who == 'ca' else 0
-    k4 = s['key'] in ('k4', 'k5') or (s['key'] == 'h4' and t > s['l1'] - 0.3)
-    ball(cr, 'au', 300, 1050 - ea * 22, 175, 'shock' if s['key'] in ('h1', 'h4') and ea > 0 else 'happy', 0.04 * ea, 0.55)
+    k4 = s['key'] in ('k5', 'k6') or (s['key'] == 'h5' and t > s['l1'] - 0.3)
+    ball(cr, 'au', 300, 1050 - ea * 22, 175, 'shock' if s['key'] in ('h1', 'h5') and ea > 0 else 'happy', 0.04 * ea, 0.55)
     shake = math.sin(t * 50) * 5 if k4 else 0
-    ball(cr, 'ca', 830 + shake, 1040 - ec * 26, 160, 'shock' if (k4 or s['key'] == 'k1') else 'happy', 0.05 * ec, -0.55)
+    ball(cr, 'ca', 830 + shake, 1040 - ec * 26, 160, 'shock' if (k4 or s['key'] in ('k1', 'k2')) else 'happy', 0.05 * ec, -0.55)
     if k4:                                              # sweat drops
         for q in range(3):
             ph = (t * 1.4 + q / 3) % 1; x = 720 + q * 90; y = 900 + ph * 160
@@ -169,16 +174,15 @@ def studio(cr, t, s, segs):
     cr.new_path(); cr.move_to(480, 1110); cr.line_to(490, 1170); cr.set_line_width(6); cr.set_source_rgb(0.2, 0.2, 0.25); cr.stroke()   # mic
     cr.new_path(); cr.arc(478, 1100, 16, 0, 6.3); cr.set_source_rgb(0.25, 0.25, 0.3); cr.fill()
     cr.restore()
-    # emoji beats tied to the words
-    if s['key'] == 'k3':
-        tb = next((a for a, b, x in s['words'] if x.lower().startswith('basketball')), s['l0'])
-        if t >= tb: emoji(cr, '🏀', 800, 520, 170 * pop_k(t, tb, 0.3), 1)
-    if s['key'] == 'h1':
-        ta = next((a for a, b, x in s['words'] if x.lower().startswith('asia')), s['l0'])
-        if t >= ta: slam(cr, 'ALL OF ASIA?!', 540, 470, 110, GOLD, t, ta)
-    if s['key'] == 'h4':
-        ta = next((a for a, b, x in s['words'] if x.lower().startswith('win')), s['l0'])
-        if t >= ta: slam(cr, 'HOW MANY WINS?', 540, 470, 100, GOLD, t, ta)
+    # pops tied to the words
+    for word, kind, val in POPS.get(s['key'], []):
+        ta = next((a_ for a_, b_, x in s['words'] if x.lower().strip('?!.,…').startswith(word)), None)
+        if ta is None or t < ta: continue
+        if kind == 'slam': slam(cr, val, 540, 470, 100, GOLD, t, ta)
+        elif kind == 'ball': ball(cr, val, 800, 560 + 20 * math.sin((t - ta) * 6), 130 * pop_k(t, ta, 0.3), 'angry', 0, -0.4)
+        else:
+            side = 300 if s['who'] == 'ca' else 800
+            emoji(cr, val, side, 560 + 30 * math.sin((t - ta) * 5), 190 * pop_k(t, ta, 0.3), 1)
     # guest lower third
     if s['kind'] == 'say' and s['who'] == 'ca':
         k = ease_out(prog(t, s['t0'], s['t0'] + 0.25)); rrect(cr, 40 - (1 - k) * 600, 1340, 560, 90, 16); cr.set_source_rgba(0.97, 0.97, 1, 0.97); cr.fill()
@@ -243,14 +247,14 @@ def frame(cr, t, segs):
     cr.set_source_rgb(*NAVY); cr.paint()
     if s['kind'] == 'clip': flashback(cr, t, s, segs)
     else: studio(cr, t, s, segs)
-    if s['key'] == 'h5': end_card(cr, t, s)
+    if s['key'] == 'h7': end_card(cr, t, s)
     chrome(cr, t, s, segs); captions(cr, t, s)
     f = 1 - prog(t, s['t0'], s['t0'] + 0.1)
     if f > 0 and s is not segs[0]: cr.set_source_rgba(1, 1, 1, 0.35 * f); cr.paint()
 
 def main():
     data, src, out = sys.argv[1:4]
-    for c in ('au', 'ca'): B.FL[c] = cairo.ImageSurface.create_from_png(os.path.join(data, 'flags', c + '.png'))
+    for c in ('au', 'ca', 'in', 'kr'): B.FL[c] = cairo.ImageSurface.create_from_png(os.path.join(data, 'flags', c + '.png'))
     segs, audio, dur = build(src, out)
     for s in segs:
         if s['kind'] == 'clip': s['dir'] = f"{out}/{s['key']}"
