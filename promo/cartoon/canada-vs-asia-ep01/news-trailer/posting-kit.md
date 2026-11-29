@@ -1,4 +1,4 @@
-# Interview trailer Short (RECOMMENDED): `canada-vs-asia-interview-trailer.mp4` (9:16, 0:34)
+# Interview trailer Short (RECOMMENDED): `canada-vs-asia-interview-trailer.mp4` (9:16, 0:28)
 "G'DAY GEOBALL: The Interview". Australia hosts a talk show in front of the Sydney skyline and grills Canada about fighting all of Asia. There are flashbacks to real episode moments with Australia reacting, a sorry counter that ticks on every spoken "sorry", and Canada sweating when asked the final score.
 
 Title: `Australia Interviews Canada… It Didn't Go Well 😂🇦🇺🇨🇦 #countryballs`

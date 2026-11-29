@@ -26,8 +26,10 @@ SEG = [('say', 'h1', 'au', "Canada! You fought ALL of Asia?!"),
        ('say', 'k3', 'ca', "Hey, a Canadian invented basketball!"),
        ('say', 'h4', 'au', "So how many did you WIN?"),
        ('say', 'k4', 'ca', "Sorry… can't say that on TV."),
+       ('say', 'h6', 'au', "Ha! And how many sorries?"),
+       ('say', 'k5', 'ca', "Sorry, sorry… I lost count!"),
        ('say', 'h5', 'au', "Full episode. Link below!")]
-TAIL = {'h1': 0.12, 'k1': 0.1, 'h2': 0.05, 'k2': 0.1, 'h3': 0.05, 'k3': 0.15, 'h4': 0.1, 'k4': 0.25, 'h5': 2.0}
+TAIL = {'h1': 0.1, 'k1': 0.08, 'h2': 0.05, 'k2': 0.08, 'h3': 0.04, 'k3': 0.12, 'h4': 0.06, 'k4': 0.1, 'h6': 0.05, 'k5': 0.25, 'h5': 2.0}
 
 def tts(text, voice, rate, path):
     if os.path.exists(path + '.json'): return json.load(open(path + '.json'))
@@ -51,6 +53,39 @@ def load(path):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', path, '-ac', '1', '-ar', str(SR), path + '.wav'], check=True)
     with wave.open(path + '.wav') as wv: return np.frombuffer(wv.readframes(wv.getnframes()), '<i2').astype(float) / 32768
 
+def tighten(sig, words):
+    """Align edge-tts word boundaries to the real audio and squeeze dead air: trim leading/trailing silence and
+    shorten long pauses inside the line to 0.14 s. Returns (new_signal, new_words) with word times in the new signal."""
+    env = np.convolve(np.abs(sig), np.ones(int(0.012 * SR)) / int(0.012 * SR), 'same'); thr = max(0.012, env.max() * 0.06)
+    loud = env > thr; idx = np.where(loud)[0]
+    on, off = idx[0] / SR, idx[-1] / SR
+    d = on - words[0][0]                                  # boundaries run early: shift them onto the audio
+    words = [(a + d, b + d, x) for a, b, x in words]
+    cuts = [(0.0, max(0.0, on - 0.02))]                   # (start, end) spans to remove
+    i = idx[0]; n = len(sig)
+    while i < idx[-1]:
+        if not loud[i]:
+            j = i
+            while j < n and not loud[j]: j += 1
+            if (j - i) / SR > 0.24: cuts.append((i / SR + 0.07, j / SR - 0.07))
+            i = j
+        else: i += 1
+    cuts.append((off + 0.06, n / SR))
+    keep, prev = [], 0.0
+    for a, b in cuts:
+        if b > a: keep.append((prev, a)); prev = b
+    keep.append((prev, n / SR)); keep = [(a, b) for a, b in keep if b > a]
+    def mp(t):
+        acc = 0.0
+        for a, b in keep:
+            if t < a: return acc
+            if t <= b: return acc + t - a
+            acc += b - a
+        return acc
+    out = np.concatenate([sig[int(a * SR):int(b * SR)] for a, b in keep])
+    f = int(0.004 * SR)
+    return out, [(mp(a), max(mp(a) + 0.05, mp(b)), x) for a, b, x in words]
+
 def build(src, out):
     os.makedirs(out, exist_ok=True); segs, audio, t = [], [], 0.0
     for kind, key, who, txt in SEG:
@@ -69,8 +104,8 @@ def build(src, out):
             audio.append((t, sig)); t += len(sig) / SR + 0.05
         else:
             v, r = VO[who]; p = f'{out}/{key}.mp3'; words = tts(txt, v, r, p); sig = load(p)
-            sig = sig / max(1e-6, np.abs(sig).max()) * 0.9
-            l0 = t + 0.05; segs.append(dict(kind='say', key=key, who=who, text=txt, t0=t, l0=l0, l1=l0 + len(sig) / SR,
+            sig, words = tighten(sig, words); sig = sig / max(1e-6, np.abs(sig).max()) * 0.9
+            l0 = t; segs.append(dict(kind='say', key=key, who=who, text=txt, t0=t, l0=l0, l1=l0 + len(sig) / SR,
                                             words=[(l0 + s, l0 + e, x) for s, e, x in words]))
             audio.append((l0, sig)); t = l0 + len(sig) / SR + TAIL[key]; segs[-1]['t1'] = t
     for i, s in enumerate(segs[:-1]): s['t1'] = segs[i + 1]['t0']
@@ -107,16 +142,19 @@ def studio(cr, t, s, segs):
     cr.save(); cr.rectangle(0, FY0, W, FY1 - FY0); cr.clip()
     # camera: wide on the first line, then cut to whoever speaks (alternating close-ups)
     who = s.get('who'); idx = [x['key'] for x in segs].index(s['key'])
-    if s['key'] in ('h1', 'h5') or who is None: z, fx = 1.0, 540
+    if s['key'] in ('h1', 'h5', 'h6') or who is None: z, fx = 1.0, 540
     elif who == 'au': z, fx = 1.35, 300
     else: z, fx = 1.35, 780
-    z *= 1 + 0.04 * prog(t, s['t0'], s['t1'])           # slow push-in
+    z *= 1 + 0.04 * prog(t, s['t0'], s['t1']) + 0.10 * math.exp(-(t - s['t0']) * 9)   # punch-in on the cut, then slow push
+    for a, b, x in s.get('words', []):                  # shake on the shouted words
+        if x.isupper() and len(x) > 1 or x.lower().startswith(('asia', 'india', 'korea', 'win')):
+            if a <= t < a + 0.25: k = (1 - (t - a) / 0.25); cr.translate(math.sin(t * 90) * 14 * k, math.cos(t * 70) * 10 * k); z *= 1 + 0.05 * k
     cr.translate(540, 900); cr.scale(z, z); cr.translate(-fx, -900)
     skyline(cr, t)
     # host desk + couch
     cr.set_source_rgb(0.55, 0.12, 0.2); rrect(cr, 600, 1120, 470, 140, 50); cr.fill(); rrect(cr, 620, 1040, 70, 220, 30); cr.fill(); rrect(cr, 990, 1040, 70, 220, 30); cr.fill()
     ea = talking(t, s) if who == 'au' else 0; ec = talking(t, s) if who == 'ca' else 0
-    k4 = s['key'] in ('k4',) or (s['key'] == 'h4' and t > s['l1'] - 0.3)
+    k4 = s['key'] in ('k4', 'k5') or (s['key'] == 'h4' and t > s['l1'] - 0.3)
     ball(cr, 'au', 300, 1050 - ea * 22, 175, 'shock' if s['key'] in ('h1', 'h4') and ea > 0 else 'happy', 0.04 * ea, 0.55)
     shake = math.sin(t * 50) * 5 if k4 else 0
     ball(cr, 'ca', 830 + shake, 1040 - ec * 26, 160, 'shock' if (k4 or s['key'] == 'k1') else 'happy', 0.05 * ec, -0.55)
@@ -170,8 +208,8 @@ def captions(cr, t, s, y=1560):
     g = groups[0]
     for gi, gr in enumerate(groups):
         if t >= gr[0][0] - 0.05: g = gr
-    ups = [x[2].upper() for x in g]; size = 70; cr.select_font_face('Poppins Black'); cr.set_font_size(size); sp = cr.text_extents(' ').x_advance
-    ci = max([j for j, x in enumerate(g) if x[0] <= t + 0.02] or [0]); wds = [cr.text_extents(u).x_advance for u in ups]
+    ups = [x[2].upper() for x in g]; size = 70; cr.select_font_face('Poppins Black'); cr.set_font_size(size); sp = cr.text_extents(' ').x_advance * 1.6
+    ci = max([j for j, x in enumerate(g) if x[0] <= t + 0.02] or [0]); wds = [cr.text_extents(u).x_advance * 1.08 for u in ups]
     total = sum(wds) + sp * (len(ups) - 1); sc = min(1.0, 990 / total); cr.save(); cr.translate(540, y); cr.scale(sc, sc); x = -total / 2
     for j, (u, wd) in enumerate(zip(ups, wds)):
         cr.save(); cr.translate(x + wd / 2, 0)
