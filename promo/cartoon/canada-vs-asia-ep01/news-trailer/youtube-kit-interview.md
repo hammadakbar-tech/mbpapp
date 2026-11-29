@@ -2,7 +2,7 @@
 File: `canada-vs-asia-interview-trailer.mp4` · Cover: `cover-interview-9x16.png`
 
 ## 1. Related video (most important)
-**Canada vs Asia, Episode 1** (the 10-minute video). The trailer ends with "Final score? Watch the full episode. Link below!", which points to this link. Shorts views don't count towards the 4,000 watch hours, but every tap to the long video does.
+**Canada vs Asia, Episode 1** (https://youtu.be/fHOYqRtAu8A) (the 10-minute video). The trailer ends with "Final score? Watch the full episode. Link below!", which points to this link. Shorts views don't count towards the 4,000 watch hours, but every tap to the long video does.
 
 ## 2. Title (pick one; ≤ 60 characters so it isn't cut off)
 ```
@@ -19,7 +19,7 @@ Asking Canada How Many Wars It Won 🇦🇺🎤🇨🇦 #countryballs
 ## 3. Description
 ```
 Australia 🇦🇺 puts Canada 🇨🇦 in the hot seat: why did you fight ALL of Asia?! 😂 India's 5 World Cups, BTS vs Bieber, basketball… and SO many sorries 🍁
-Canada won't say the final score on TV 👀 ▶️ Watch the full episode: tap the video link above the title.
+Canada won't say the final score on TV 👀 ▶️ Full episode: https://youtu.be/fHOYqRtAu8A
 
 🔔 Subscribe to GeoBall Wars: countries battle, YOU pick the winner.
 
@@ -48,7 +48,7 @@ countryballs, canada countryball, australia countryball, canada vs asia, austral
 Canada refused to say the score on live TV 👀
 Guess it 👇 How many of the 10 countries did Canada beat?
 0–3 😬 · 4–6 🤔 · 7–10 🍁
-▶️ Answer is in the full episode (link above the title)
+▶️ Answer is in the full episode: https://youtu.be/fHOYqRtAu8A
 ```
 
 ## 7. When and how

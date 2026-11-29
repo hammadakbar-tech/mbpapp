@@ -6,7 +6,7 @@ Alternative: `Canada Can't Stop Saying Sorry on Aussie TV 😂 #countryballs #sh
 Description:
 ```
 Australia 🇦🇺 asks Canada 🇨🇦 the hard questions: why did you fight ALL of Asia?! 😂 India, South Korea, Japan, the Philippines + 6 more.
-How many did Canada actually win? ▶️ Full episode: link above the title
+How many did Canada actually win? ▶️ Full episode: https://youtu.be/fHOYqRtAu8A
 #countryballs #canada #australia #shorts #geography
 ```
 Pinned comment: `Canada wouldn't say the score on TV 👀 Guess it: how many of the 10 did Canada win? 👇`
@@ -38,7 +38,7 @@ GeoBall News: Canada vs ALL of Asia?! 🇨🇦⚔️🌏 #shorts
 ## Description
 ```
 🚨 BREAKING: Canada 🇨🇦 has invaded Asia… and it can't stop saying sorry 🍁😂 India, Japan, the Philippines, South Korea and 6 more. The final score? Too shocking for TV.
-▶️ Watch the FULL episode (link above the title)
+▶️ Watch the FULL episode: https://youtu.be/fHOYqRtAu8A
 #countryballs #canada #shorts #geography #countryball
 ```
 

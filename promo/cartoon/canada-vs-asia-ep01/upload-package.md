@@ -1,5 +1,7 @@
 # Upload package: GeoBall Wars, "Canada vs Asia", Episode 01 🇨🇦🍁
 
+**Published:** https://youtu.be/fHOYqRtAu8A
+
 **Long video:** `canada-vs-asia-ep01.mp4` (16:9, **10:18**). In the repo it's split in `video-parts/`; join with `cat canada-vs-asia-ep01.mp4.part* > canada-vs-asia-ep01.mp4`.
 **TikTok:** `canada-vs-asia-ep01-vertical-9x16.mp4` (9:16, same length).
 
