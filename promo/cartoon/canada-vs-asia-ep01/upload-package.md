@@ -135,3 +135,38 @@ Country comparison with real geography facts… and a SORRY METER 🍁😂
 
 **Country-pride hashtags for comments.** Add one when replying to each country's fans; it brings in searches from that country:
 `#pinoy` (Philippines) · `#desi` (India/Pakistan) · `#nihon` (Japan) · `#kpop` (South Korea) · `#indonesia` · `#thailand` · `#mongolia` · `#singapore`
+
+## Facebook and TikTok captions, SEO version (full episode)
+
+### Facebook (16:9 MP4 as a video post; or the 9:16 file as a Reel)
+**Title:** `Canada vs Asia: 10 Countries, 1 by 1 🇨🇦🍁 | Countryballs Ep 1`
+```
+Canada 🇨🇦 vs ALL of Asia, one country at a time! ⚔️🌏
+🇮🇳 India · 🇵🇭 Philippines · 🇯🇵 Japan · 🇰🇷 South Korea · 🇻🇳 Vietnam · 🇵🇰 Pakistan · 🇮🇩 Indonesia · 🇹🇭 Thailand · 🇲🇳 Mongolia · 🇸🇬 Singapore
+
+5 rounds each: size, people, coastline, cricket, K-pop, coffee, basketball and more. Real facts, countryballs style 🎓
+🍁 Bonus: the SORRY METER. Guess how many times Canada says sorry before the end! 😂
+
+Which country should Canada fight next? Comment 👇 and follow GeoBall Wars for Episode 2!
+
+#countryballs #canada #asia #geography #countrycomparison #animation #philippines #india
+```
+- Facebook search reads the title and first line, so the country names go there.
+- Tag the page **GeoBall Wars** on shares. Share to countryballs and geography groups with the question "Who should win, Canada or India?"
+
+### TikTok (9:16 file, full 10:18; counts as long-form)
+Keep the first line short, because TikTok only shows ~80 characters before "more":
+```
+Canada vs ALL of Asia 🇨🇦⚔️🌏 10 countries, 1 by 1… and a SORRY METER 😂 Who wins vs India? 🇮🇳 Ep 1 #countryballs #canada #asia #geography #countryball #learnontiktok
+```
+- **Cover:** `thumbnails/cover-full-episode-9x16.png`.
+- **TikTok on-screen text** (add in the editor, first 3 s): `CANADA vs 10 ASIAN COUNTRIES 🍁`.
+- **Pin this comment:**
+```
+Final record + sorry count at the end 👀 Guess before you finish! Who's Ep 2: Europe, Africa or the Americas? 👇
+```
+- Reply to the first comments with a country tag (#pinoy, #desi, #kpop) to pull in each country's viewers.
+
+### Best time
+- **TikTok:** 7–9 pm Manila (11:00–13:00 UTC); this is also evening in Sydney.
+- **Facebook:** 7 pm Toronto (00:00 UTC) for Canada and the US.
