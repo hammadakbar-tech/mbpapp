@@ -99,3 +99,39 @@ Canada vs ALL of Asia 🇨🇦🍁 …and it can't stop saying sorry 😂 Guess 
 - **Changi:** many-time Skytrax World's Best Airport. **Bangkok:** often ranked the world's most visited city (Mastercard index).
 - **Vietnam:** the world's #2 coffee producer.
 - Population and area figures: CIA, UN and national statistics (rounded).
+
+## Extra SEO: hashtags and tags (use these in place of the shorter lists above)
+
+**YouTube description hashtags.** Paste these at the very end of the description. YouTube shows the first 3 above the title. Keep it to 15 or fewer, because with more than 15 YouTube ignores all of them.
+```
+#countryballs #canada #canadavsasia #countryball #geography #geographyfacts #countrycomparison #animation #india #philippines #japan #southkorea #pakistan #indonesia #geoballwars
+```
+
+**YouTube tags** (413 of the 500 allowed characters; most searched first):
+```
+countryballs, canada vs asia, canada countryball, canada vs india, canada vs philippines, canada vs japan, canada vs south korea, canada vs vietnam, canada vs pakistan, canada vs indonesia, canada vs thailand, canada vs mongolia, canada vs singapore, canada sorry, sorry meter, country comparison, countries compared, geography facts, canada facts, asia countries, countryballs animation, polandball, geoball wars
+```
+
+**First 2 lines of the description.** These show in search results, so they need the keywords:
+```
+Canada vs Asia countryballs: Canada 🇨🇦 fights India, the Philippines, Japan, South Korea, Vietnam, Pakistan, Indonesia, Thailand, Mongolia and Singapore, one by one!
+Country comparison with real geography facts… and a SORRY METER 🍁😂
+```
+
+**TikTok** (3–5 tags work better there; rotate between sets on reposts):
+- Set 1: `#countryballs #canada #geography #fyp #sorry`
+- Set 2: `#countryball #canadavsasia #india #philippines #animation`
+- Set 3: `#countryballs #canadian #asia #funnyvideos #learnontiktok`
+
+**Facebook** (3–6 tags; Facebook search favours plain words):
+```
+#countryballs #canada #asia #geography #funnyvideos #animation
+```
+
+**YouTube Shorts / trailer** (if you cut one):
+```
+#shorts #countryballs #canada #sorry #geography
+```
+
+**Country-pride hashtags for comments.** Add one when replying to each country's fans; it brings in searches from that country:
+`#pinoy` (Philippines) · `#desi` (India/Pakistan) · `#nihon` (Japan) · `#kpop` (South Korea) · `#indonesia` · `#thailand` · `#mongolia` · `#singapore`
