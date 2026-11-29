@@ -1,3 +1,21 @@
+# Interview trailer Short (RECOMMENDED): `canada-vs-asia-interview-trailer.mp4` (9:16, 0:34)
+"G'DAY GEOBALL: The Interview". Australia hosts a talk show in front of the Sydney skyline and grills Canada about fighting all of Asia. There are flashbacks to real episode moments with Australia reacting, a sorry counter that ticks on every spoken "sorry", and Canada sweating when asked the final score.
+
+Title: `Australia Interviews Canada… It Didn't Go Well 😂🇦🇺🇨🇦 #countryballs`
+Alternative: `Canada Can't Stop Saying Sorry on Aussie TV 😂 #countryballs #shorts`
+Description:
+```
+Australia 🇦🇺 asks Canada 🇨🇦 the hard questions: why did you fight ALL of Asia?! 😂 India, South Korea, Japan, the Philippines + 6 more.
+How many did Canada actually win? ▶️ Full episode: link above the title
+#countryballs #canada #australia #shorts #geography
+```
+Pinned comment: `Canada wouldn't say the score on TV 👀 Guess it: how many of the 10 did Canada win? 👇`
+Set **Related video** → Canada vs Asia Ep 1.
+
+---
+
+(Older version below: the news-desk trailer `canada-vs-asia-news-trailer.mp4`.)
+
 # "GeoBall News" trailer Short: Canada vs Asia Ep 1 (9:16, 0:32)
 
 A breaking-news bulletin, not a clip montage. Australia anchors the desk, episode moments play as "viewer footage" (India's cricket, BTS vs Bieber, basketball), Canada is interviewed live from Ottawa and can't stop apologising, and a SORRY METER ticker runs along the bottom. The final score is withheld ("too shocking for TV") to send viewers to the full episode.
