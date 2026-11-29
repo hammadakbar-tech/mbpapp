@@ -19,21 +19,21 @@ VO = {'au': ('en-AU-WilliamNeural', '+16%'), 'ca': ('en-CA-LiamNeural', '+14%')}
 SEG = [('say', 'h1', 'au', "Canada! You fought ALL of Asia?!"),
        ('say', 'k1', 'ca', "Sorry! Only ten countries, eh."),
        ('say', 'h2', 'au', "Did India go easy on you?"),
-       ('say', 'k2', 'ca', "Sorry… they've won five cricket World Cups."),
+       ('say', 'k2', 'ca', "Sorry… they've won five World Cups."),
        ('say', 'h3', 'au', "And South Korea?"),
        ('say', 'k3', 'ca', "They have BTS. I have… Bieber. Sorry."),
        ('say', 'h4', 'au', "Anything you DID win?"),
        ('say', 'k4', 'ca', "Hey! A Canadian invented basketball!"),
-       ('say', 'h5', 'au', "So how many did you WIN?"),
+       ('say', 'h5', 'au', "So how many wins?"),
        ('say', 'k5', 'ca', "Sorry… can't say that on TV."),
        ('say', 'h6', 'au', "Ha! And how many sorries?"),
        ('say', 'k6', 'ca', "Sorry, sorry… I lost count!"),
-       ('say', 'h7', 'au', "Full episode. Link below!")]
-TAIL = {'h1': 0.1, 'k1': 0.08, 'h2': 0.05, 'k2': 0.1, 'h3': 0.04, 'k3': 0.12, 'h4': 0.05, 'k4': 0.12, 'h5': 0.06, 'k5': 0.1, 'h6': 0.05, 'k6': 0.25, 'h7': 2.0}
+       ('say', 'h7', 'au', "Final score? Watch the full episode. Link below!")]
+TAIL = {'h1': 0.1, 'k1': 0.08, 'h2': 0.05, 'k2': 0.1, 'h3': 0.04, 'k3': 0.12, 'h4': 0.05, 'k4': 0.12, 'h5': 0.06, 'k5': 0.1, 'h6': 0.05, 'k6': 0.25, 'h7': 1.6}
 # word -> emoji / slam that pops exactly when the word is spoken
-POPS = {'h1': [('asia', 'slam', 'ALL OF ASIA?!')], 'h2': [('india', 'ball', 'in')], 'k2': [('cricket', 'emoji', '🏏'), ('five', 'slam', '5 WORLD CUPS')],
+POPS = {'h1': [('all', 'slam', 'ALL OF ASIA?!')], 'h2': [('india', 'ball', 'in')], 'k2': [('five', 'slam', 'FIVE WORLD CUPS'), ('cups', 'emoji', '🏏')],
         'h3': [('korea', 'ball', 'kr')], 'k3': [('bts', 'emoji', '🎤'), ('bieber', 'emoji', '😬')], 'h4': [('win', 'emoji', '🤔')],
-        'k4': [('basketball', 'emoji', '🏀')], 'h5': [('win', 'slam', 'HOW MANY WINS?')], 'k5': [('tv', 'emoji', '📺')],
+        'k4': [('basketball', 'emoji', '🏀')], 'h5': [('many', 'slam', 'HOW MANY WINS?')], 'k5': [('tv', 'emoji', '📺')],
         'h6': [('sorries', 'emoji', '🍁')], 'k6': [('count', 'emoji', '🤯')], 'h7': []}
 
 def tts(text, voice, rate, path):
@@ -152,7 +152,7 @@ def studio(cr, t, s, segs):
     else: z, fx = 1.35, 780
     z *= 1 + 0.04 * prog(t, s['t0'], s['t1']) + 0.10 * math.exp(-(t - s['t0']) * 9)   # punch-in on the cut, then slow push
     for a, b, x in s.get('words', []):                  # shake on the shouted words
-        if x.isupper() and len(x) > 1 or x.lower().strip('?!.,…').startswith(('asia', 'india', 'korea', 'win', 'bts')):
+        if x.isupper() and len(x) > 1 or x.lower().strip('?!.,…').startswith(('asia', 'india', 'korea', 'wins', 'bts')):
             if a <= t < a + 0.25: k = (1 - (t - a) / 0.25); cr.translate(math.sin(t * 90) * 14 * k, math.cos(t * 70) * 10 * k); z *= 1 + 0.05 * k
     cr.translate(540, 900); cr.scale(z, z); cr.translate(-fx, -900)
     skyline(cr, t)
@@ -216,6 +216,7 @@ def captions(cr, t, s, y=1560):
     ci = max([j for j, x in enumerate(g) if x[0] <= t + 0.02] or [0]); wds = [cr.text_extents(u).x_advance * 1.08 for u in ups]
     total = sum(wds) + sp * (len(ups) - 1); sc = min(1.0, 990 / total); cr.save(); cr.translate(540, y); cr.scale(sc, sc); x = -total / 2
     for j, (u, wd) in enumerate(zip(ups, wds)):
+        if g[j][0] > t + 0.02: break                     # never show a word before it is spoken
         cr.save(); cr.translate(x + wd / 2, 0)
         if j == ci: kk = 1 + 0.14 * math.sin(math.pi * clamp((t - g[j][0]) / 0.18)); cr.scale(kk, kk)
         col = (hexc('#FF4D5A')[:3] if 'SORRY' in u else GOLD) if j == ci else WHITE
@@ -234,13 +235,19 @@ def chrome(cr, t, s, segs):
     emoji(cr, '🍁', -80, -2, 56, 1); ptext(cr, 'SORRY', 30, -8, 26, WHITE, 1, fam='Poppins ExtraBold', sw=0, shadow=False); ptext(cr, str(n), 30, 34, 44, GOLD, 1, sw=0, shadow=False); cr.restore()
 
 def end_card(cr, t, s):
-    t2 = s['l1'] - 0.2
-    if t < t2: return
-    a = clamp((t - t2) * 5); cr.set_source_rgba(0, 0, 0, 0.6 * a); cr.rectangle(0, FY0, W, FY1 - FY0); cr.fill()
-    slam(cr, 'FINAL SCORE:', 540, 470, 90, WHITE, t, t2); slam(cr, '? — ?', 540, 640, 180, GOLD, t, t2 + 0.2)
-    k = pop_k(t, t2 + 0.5, 0.3); cr.save(); cr.translate(540, 900); cr.scale(k, k); rrect(cr, -420, -75, 840, 140, 70); cr.set_source_rgb(*RED); cr.fill()
-    ptext(cr, 'WATCH FULL EPISODE', 0, 24, 62, WHITE, 1, sw=0, shadow=False); cr.restore()
-    for j in range(3): emoji(cr, '👇', 300 + j * 240, 1120 + 20 * abs(math.sin(t * 6 + j)), 110, a)
+    """Every element appears on the word that names it: FINAL SCORE? / ? — ? / WATCH FULL EPISODE / 👇 (below)."""
+    def at(word):
+        return next((a for a, b, x in s['words'] if x.lower().strip('?!.,…').startswith(word)), None)
+    tf, tw_, tb = at('final'), at('watch'), at('below')
+    if tf is None or t < tf: return
+    a = clamp((t - tf) * 6); cr.set_source_rgba(0, 0, 0, 0.6 * a); cr.rectangle(0, FY0, W, FY1 - FY0); cr.fill()
+    slam(cr, 'FINAL SCORE?', 540, 470, 100, WHITE, t, tf); ts = at('score')
+    if ts is not None and t >= ts: slam(cr, '? — ?', 540, 650, 180, GOLD, t, ts + 0.1)
+    if tw_ is not None and t >= tw_:
+        k = pop_k(t, tw_, 0.3); cr.save(); cr.translate(540, 900); cr.scale(k, k); rrect(cr, -420, -75, 840, 140, 70); cr.set_source_rgb(*RED); cr.fill()
+        ptext(cr, 'WATCH FULL EPISODE', 0, 24, 62, WHITE, 1, sw=0, shadow=False); cr.restore()
+    if tb is not None and t >= tb:
+        for j in range(3): emoji(cr, '👇', 300 + j * 240, 1120 + 20 * abs(math.sin(t * 6 + j)), 110 * pop_k(t, tb + j * 0.06, 0.25), 1)
 
 def frame(cr, t, segs):
     s = seg_at(t, segs)
@@ -269,7 +276,7 @@ def main():
     for t0, sig in audio: i = int(t0 * SR); v[i:i + len(sig)] += sig[:n - i]
     ev = [('ding', 0.0)] + [('whoosh', max(0, s['t0'] - 0.25)) for s in segs if s['kind'] == 'clip'] + \
          [('pop', a) for s in segs if s['kind'] == 'say' and s['who'] == 'ca' for a, b, x in s['words'] if 'sorry' in x.lower()] + \
-         [('boom', segs[-1]['l1'] - 0.2), ('boom', segs[-1]['l1'])]
+         [('boom', a) for a, b, x in segs[-1]['words'] if x.lower().strip('?!.,…') in ('final', 'watch')]
     S.write_wav(f'{out}/show.wav', S.sfx_track(dur, ev, v, 0.0))
     S.render(f'{out}/canada-vs-asia-interview-trailer.mp4', dur, draw, f'{out}/show.wav'); print('done')
 if __name__ == '__main__':
