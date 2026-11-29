@@ -185,6 +185,7 @@ def main():
     segs, voice, dur = build(data, src, out)
     for s in segs: print(f"{s['key']} {s['t0']:6.2f}-{s['t1']:6.2f}")
     print('dur', round(dur, 2))
+    S.W, S.H = W, H
     draw = lambda cr, t: frame(cr, t, segs, out)
     if '--preview' in sys.argv:
         surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(surf)
