@@ -11,7 +11,7 @@ BREAKING: Canada Invades Asia… and Says Sorry 🇨🇦🍁 #countryballs
 ```
 Alternatives:
 ```
-Canada Said Sorry 69 Times Live on the News 😂 #countryballs
+Canada Can't Stop Saying Sorry on Live TV 😂 #countryballs
 ```
 ```
 GeoBall News: Canada vs ALL of Asia?! 🇨🇦⚔️🌏 #shorts
