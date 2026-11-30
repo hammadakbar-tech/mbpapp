@@ -10,29 +10,29 @@ TNAME = {'A': 'TEAM PACIFIC', 'B': 'TEAM N. AMERICA'}; TMEM = {'A': ('Australia'
 NARR = ('en-US-GuyNeural', '+8%')
 VOICE = {'Australia': ('en-AU-WilliamNeural', '+8%'), 'Philippines': ('fil-PH-AngeloNeural', '+8%'), 'USA': ('en-US-EricNeural', '+6%'), 'Canada': ('en-CA-LiamNeural', '+8%')}
 ROUNDS = [
- ('SIZE', '📏', 'B', [('Philippines', "Together we're eight million square kilometres!", ''), ('Canada', "Sorry… I'm ten million. Alone.", ''),
-                     ('Australia', "Mate, that's not fair.", ''), ('USA', "Plus my nine point eight. Almost twenty million! We win!", '')], 'win', 'area',
+ ('SIZE', '📏', 'B', [('Philippines', "I'm three hundred thousand square kilometres!", 'three'), ('Canada', "Sorry… I'm ten million. Alone.", 'ten'),
+                     ('Australia', "I'm seven point seven million, mate!", 'seven'), ('USA', "I'm nine point eight. Total: almost twenty million! We win!", 'nine|Total')], 'win', 'area',
   {'Australia': 7.69, 'Philippines': 0.30, 'USA': 9.83, 'Canada': 9.98}, 'MILLION KM²'),
- ('CORAL REEFS', '🪸', 'A', [('USA', "I have reefs in Hawaii and Florida!", ''), ('Australia', "I have the Great Barrier Reef. The biggest on Earth!", ''),
-                           ('Canada', "Sorry… I have zero reefs.", ''), ('Philippines', "And I'm in the Coral Triangle! Reef team wins!", '')], 'wins', 'sum',
+ ('CORAL REEFS', '🪸', 'A', [('USA', "I have one percent of the world's reefs.", 'one'), ('Australia', "I have seventeen percent. The Great Barrier Reef!", 'seventeen'),
+                           ('Canada', "Sorry… I have zero reefs.", 'zero'), ('Philippines', "I have nine percent! Total: twenty-six! Reef team wins!", 'nine|Total')], 'wins', 'sum',
   {'USA': 1, 'Australia': 17, 'Canada': 0, 'Philippines': 9}, '% OF WORLD REEFS'),
- ('PEOPLE', '👥', 'B', [('Australia', "Twenty-eight million Aussies!", ''), ('USA', "Three hundred and forty million Americans!", ''),
-                       ('Philippines', "Plus one hundred and twelve million Filipinos!", ''), ('Canada', "Sorry… plus forty-one million Canadians. We win!", '')], 'win', 'sum',
+ ('PEOPLE', '👥', 'B', [('Australia', "Twenty-eight million Aussies!", 'Twenty'), ('USA', "Three hundred and forty million Americans!", 'Three'),
+                       ('Philippines', "One hundred and twelve million Filipinos!", 'One'), ('Canada', "Sorry… forty-one million Canadians. Total: three hundred and eighty million! We win!", 'forty|Total')], 'win', 'sum',
   {'Australia': 27.6, 'USA': 340, 'Philippines': 112.7, 'Canada': 41.5}, 'MILLION PEOPLE'),
- ('YOUNGEST', '🎂', 'A', [('Canada', "My average age is forty-two. Sorry.", ''), ('Philippines', "Mine is twenty-seven!", ''),
-                         ('USA', "Mine is thirty-nine.", ''), ('Australia', "Mine's thirty-eight. Young team wins, mate!", '')], 'wins', 'avg_low',
+ ('YOUNGEST', '🎂', 'A', [('Canada', "My average age is forty-two. Sorry.", 'forty'), ('Philippines', "Mine is twenty-seven!", 'twenty'),
+                         ('USA', "Mine is thirty-nine.", 'thirty'), ('Australia', "Mine's thirty-eight. Team average: about thirty-three! Young team wins!", 'thirty|Team')], 'wins', 'avg_low',
   {'Canada': 41.6, 'Philippines': 27.1, 'USA': 38.9, 'Australia': 38.4}, 'MEDIAN AGE · YOUNGER WINS'),
- ('COASTLINE', '🏖️', 'B', [('Philippines', "Thirty-six thousand kilometres of coast!", ''), ('USA', "I have twenty thousand!", ''),
-                          ('Australia', "Plus my twenty-five thousand. Sixty-two thousand!", ''), ('Canada', "Sorry. Two hundred thousand. Just me. The longest on Earth!", '')], 'Earth', 'sum',
+ ('COASTLINE', '🏖️', 'B', [('Philippines', "Thirty-six thousand kilometres of coast!", 'Thirty'), ('USA', "I have twenty thousand!", 'twenty'),
+                          ('Australia', "I have twenty-six thousand, mate!", 'twenty'), ('Canada', "Sorry… two hundred thousand. The longest on Earth!", 'two')], 'Earth', 'sum',
   {'Philippines': 36289, 'USA': 19924, 'Australia': 25760, 'Canada': 202080}, 'KM OF COASTLINE'),
- ('BANANAS', '🍌', 'A', [('USA', "I eat lots of bananas!", ''), ('Philippines', "I grow almost six million tonnes of them!", ''),
-                        ('Canada', "Sorry… I grow zero bananas. Too cold.", ''), ('Australia', "Plus my bananas from Queensland. Banana team wins!", '')], 'wins', 'sum',
+ ('BANANAS', '🍌', 'A', [('USA', "I grow almost zero bananas.", 'zero'), ('Philippines', "I grow almost six million tonnes!", 'six'),
+                        ('Canada', "Sorry… zero. Too cold.", 'zero'), ('Australia', "And I grow four hundred thousand tonnes! Banana team wins!", 'four')], 'wins', 'sum',
   {'USA': 0.004, 'Philippines': 5.9, 'Canada': 0, 'Australia': 0.4}, 'MILLION TONNES A YEAR'),
- ('HAPPINESS', '😊', 'B', [('Philippines', "My happiness rank is fifty-seven.", ''), ('Canada', "Sorry, I'm eighteen.", ''),
-                          ('Australia', "I'm number eleven, mate!", ''), ('USA', "I'm twenty-four. Team average: twenty-one! We win!", '')], 'win', 'avg_low',
+ ('HAPPINESS', '😊', 'B', [('Philippines', "My happiness rank is fifty-seven.", 'fifty'), ('Canada', "Sorry, I'm eighteen.", 'eighteen'),
+                          ('Australia', "I'm number eleven, mate!", 'eleven'), ('USA', "I'm twenty-four. Team average: twenty-one! We win!", 'twenty|Team')], 'win', 'avg_low',
   {'Philippines': 57, 'Canada': 18, 'Australia': 11, 'USA': 24}, 'WORLD HAPPINESS RANK · LOWER WINS'),
- ('CHRISTMAS', '🎄', 'A', [('USA', "I celebrate Christmas for a whole month!", ''), ('Australia', "I have Christmas at the beach, mate!", ''),
-                          ('Canada', "Sorry… one month for me too.", ''), ('Philippines', "I start in September! Four months! The longest Christmas on Earth!", '')], 'Earth', 'avg_high',
+ ('CHRISTMAS', '🎄', 'A', [('USA', "I celebrate Christmas for one month!", 'one'), ('Australia', "One month for me too, at the beach!", 'One'),
+                          ('Canada', "Sorry… one month for me too.", 'one'), ('Philippines', "Four months! I start in September! The longest Christmas on Earth!", 'Four')], 'Earth', 'avg_high',
   {'USA': 1, 'Australia': 1, 'Canada': 1, 'Philippines': 4}, 'MONTHS (APPROX.)')]
 '''
 s = s[:i] + new + s[j:]
@@ -65,6 +65,21 @@ R = [("('Russia', 'ru'), ('India', 'in')", "('USA', 'us'), ('Canada', 'ca')"),
      ("    if unit == 'MILLION PEOPLE':", "    if unit.startswith('%'): return f'~{v:g}%' if v else '0%'\n    if unit.startswith('MILLION TONNES'): return '~0' if v < 0.05 else f'{v:g}M'\n    if unit == 'MILLION PEOPLE':")]
 for x, y in R:
     assert x in b, x; b = b.replace(x, y)
+b = b.replace("    spoke = {sp: bt(f'r{i}{\"abcd\"[j]}')['start'] + 0.2 for j, (sp, _, _) in enumerate(lines)}",
+ "    spoke = {sp: (w(f'r{i}{\"abcd\"[j]}', cue.split('|')[0]) - 0.05 if cue else bt(f'r{i}{\"abcd\"[j]}')['start'] + 0.2) for j, (sp, _, cue) in enumerate(lines)}\n"
+ "    def tot_t(tm):\n"
+ "        last_sp, _, last_cue = lines[-1]\n"
+ "        if TEAM[last_sp] == tm and '|' in last_cue: return w(f'r{i}d', last_cue.split('|')[1]) - 0.45\n"
+ "        return max(spoke[n] for n in TMEM[tm]) + 0.25")
+b = b.replace("tk = max(spoke[n] for n in TMEM[tm]); kk", "tk = tot_t(tm); kk")
+b = b.replace("    shots = [(b['start'], ['close', 'team', 'low', 'four'][(i + j) % 4]), (b['start'] + 0.45 * d, 'stat')]",
+ "    cue = ROUNDS[i - 1][3][j][2].split('|')[0]; tc = w(key, cue)            # cut to the table just before the number is spoken\n"
+ "    cut = min(tc - 0.12, max(b['start'] + 0.35, tc - 0.4))\n"
+ "    shots = [(b['start'], ['close', 'team', 'low', 'four'][(i + j) % 4]), (cut, 'stat')]")
+assert "cut to the table" in b
+assert b.count("and shown == 2:") >= 2
+b = b.replace("and shown == 2:", "and shown == 2 and t >= tot_t(tm) + 0.4:")
+assert "def tot_t" in b and "tk = tot_t(tm)" in b
 b = b.replace("'Russia'", "'USA'").replace("'India'", "'Canada'")
 open('t4_body.py', 'w').write(b)
 

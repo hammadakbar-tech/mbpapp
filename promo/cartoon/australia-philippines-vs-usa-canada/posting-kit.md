@@ -1,4 +1,4 @@
-# Posting kit: Australia + Philippines vs USA + Canada (Short, 2:41)
+# Posting kit: Australia + Philippines vs USA + Canada (Short, 2:44)
 Team Pacific 🇦🇺🇵🇭 vs Team North America 🇺🇸🇨🇦. 8 rounds, 4–4 tie, viewers pick the tiebreaker. Canada starts almost every line with "Sorry…".
 
 **Hook (first 12 s):**
@@ -75,7 +75,7 @@ Aussie & Pinoy vs USA & Canada 🇦🇺🇵🇭⚔️🇺🇸🇨🇦 "So are we
 | Share of world's coral reefs* | ~17% | ~9% | ~1% | 0% | Pacific |
 | People (M) | 27.6 | 112.7 | 340 | 41.5 | N. America |
 | Median age (younger wins; team average) | 38.4 | 27.1 | 38.9 | 41.6 | Pacific (32.8 vs 40.3) |
-| Coastline (km, CIA) | 25,760 | 36,289 | 19,924 | 202,080 | N. America |
+| Coastline (km, CIA; said rounded) | 25,760 | 36,289 | 19,924 | 202,080 | N. America |
 | Bananas grown (M t/yr, FAO) | ~0.4 | ~5.9 | ~0 (Hawaii) | 0 | Pacific |
 | World Happiness rank 2025 (lower wins) | 11 | 57 | 24 | 18 | N. America (21 vs 34) |
 | Christmas season (months, approx.) | ~1 | ~4 (Sep–Dec) | ~1 | ~1 | Pacific |
