@@ -68,3 +68,39 @@ Use the cover image with a poll: **"Should the Philippines go WAR MODE? 🔥 YES
 | People | ~112.7M | ~101.3M | 🇵🇭 |
 | English | an official language | learning it | 🇵🇭 |
 | Holidays | Christmas from September, the longest season | Tet (Lunar New Year) | 🇵🇭 |
+
+---
+# Facebook and TikTok kit
+Upload the same file (`philippines-vs-vietnam.mp4`, 9:16, 1:44) and cover (`cover-9x16.png`).
+
+## Facebook (post as a Reel)
+**Caption:**
+```
+Philippines 🇵🇭 vs Vietnam 🇻🇳: who wins? ⚔️
+☕ Coffee · 🏖️ Coastline · 🍚 Rice · 🏝️ Islands · 🛵 Motorbikes · 👥 People · 🗣️ English · 🎄 Christmas
+
+The Philippines wins… but should it go WAR MODE next? 🔥 YES or 🕊️ NO? Comment below 👇
+Follow GeoBall Wars for the next battle!
+
+#countryballs #philippines #vietnam #pinoy #geography #countryball #animation
+```
+- Put the country names in the first line, because Facebook search reads it.
+- Share it to Filipino and Vietnamese meme/geography groups with the question: *"Vietnam fans, was this fair? 😂"*
+- **Pinned comment:** `WAR MODE? 🔥 YES = red on top · 🕊️ NO = stay peaceful. Most-liked reply decides! 👇`
+
+## TikTok
+**Caption** (TikTok shows only the first ~80 characters, so the hook is first):
+```
+Philippines vs Vietnam 🇵🇭⚔️🇻🇳 Coffee vs Christmas… who wins? Should PH go WAR MODE? 👇 #countryballs #philippines #vietnam #pinoy #fyp
+```
+Backup hashtag sets (rotate them on reposts):
+- `#countryball #philippines #vietnam #geography #learnontiktok`
+- `#pinoy #vietnamese #countryballs #asia #funnyvideos`
+
+- **On-screen text** (add it in TikTok's editor for the first 3 s): `PHILIPPINES vs VIETNAM 🇵🇭🇻🇳`
+- **Cover:** `cover-9x16.png` (or pick the title frame at ~0:16).
+- **Pinned comment:** `🔥 YES war mode or 🕊️ NO? Reply and the most-liked answer wins 👇`
+- **Engagement trick:** reply to a YES and a NO comment with a video reply (the war-mode end screen), which TikTok pushes as a new video.
+
+## When
+7–9 pm Manila time (11:00–13:00 UTC) on both apps, the same day as YouTube.
