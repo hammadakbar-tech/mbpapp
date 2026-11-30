@@ -84,3 +84,18 @@ Pakistan vs India 🇵🇰⚔️🇮🇳 "Bhai, today I win everything!" 😂 8 
 - **Hockey World Cup (men):** Pakistan 4 (1971, 1978, 1982, 1994; the most ever); India 1 (1975).
 - **Moon:** Pakistan's ICUBE-Q cubesat orbited the Moon on China's Chang'e-6 (2024). India's Chandrayaan-3 made the first landing near the lunar south pole (2023).
 - **Salt:** pink Himalayan salt is mined at Khewra, Pakistan, often cited as the world's 2nd-largest salt mine.
+
+## Community post (before the video): "Should we do Pakistan vs India?"
+Image: `community-pakistan-vs-india-1x1.png` (best in the feed) or `community-pakistan-vs-india-9x16.png`.
+Post type: **Image poll** (or image + text poll):
+```
+🗳️ COMMUNITY VOTE: Should GeoBall Wars do PAKISTAN 🇵🇰 vs INDIA 🇮🇳 next?
+8 rounds of facts: hockey, mangoes, the Moon, squash, pink salt… Keep it friendly, bhai! 😄
+```
+Poll options:
+- 🔥 YES! Make it!
+- 🙅 NO, pick another
+- 🇵🇰 YES, and Pakistan wins
+- 🇮🇳 YES, and India wins
+
+Post it 1–2 days before the video. When it goes up, reply to the poll post: "You voted, so here it is 👉 [link]". Voters come back to watch.
