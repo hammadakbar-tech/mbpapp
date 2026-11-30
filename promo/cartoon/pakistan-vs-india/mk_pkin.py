@@ -75,7 +75,7 @@ s = s.replace("whoosh(w('h3', 'Pakistan') - 0.2, 0.35, 0.6); ", "whoosh(w('h3', 
 s = s.replace("for wd in ('Pakistan', 'India', 'Eight', 'winner'): boom(w('title', wd), 0.7)", "for wd in ('Pakistan', 'India', 'Eight', 'winner'): boom(w('title', wd), 0.7)")
 s = s.replace("boom(w('cta', 'war'), 0.7); pop(w('cta', 'go'), 0.14, 900); pop(w('cta', \"don't\"), 0.14, 1200)", "for j in range(3): pop(w('cta', 'pick') + 0.3 + j * 0.25, 0.12, 900 + 200 * j)")
 assert "w('cta', 'pick')" in s and "'everything'" in s
-extra = open('pkin_scenes.py').read()
+extra = open('pkin_scenes.py').read() + '\n' + open('pkin_hq.py').read()
 k = s.index("\nif __name__ == '__main__':")
 s = s[:k] + '\n' + extra + s[k:]
 open('pkin.py', 'w').write(s)
