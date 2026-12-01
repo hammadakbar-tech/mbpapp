@@ -41,10 +41,10 @@ ROUNDS = [
 ''' + s[j:]
 a = s.index("LINES = [('h1'"); b = s.index("RD = {}")
 s = s[:a] + '''NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six']
-LINES = [('h1', 'UK', "Australia, New Zealand, Philippines… you lot fancy a fight?"),
-         ('h2', 'Canada', "Sorry… but we're the giants, eh!"),
-         ('h3', 'New Zealand', "Australia! Do we team up… for once?"),
-         ('h4', 'Australia', "For once, mate. Team Oceania, let's go!"),
+LINES = [('h1', 'Philippines', "Australia! New Zealand! Let's team up!"),
+         ('h2', 'Australia', "For once, mate! Team Oceania!"),
+         ('h3', 'UK', "Team Oceania? You lot fancy a fight?"),
+         ('h4', 'Canada', "Sorry… but we're the giants, eh!"),
          ('title', None, "Team Oceania versus Team Commonwealth Giants. Six rounds. Only one team wins!")]
 ''' + s[b:]
 R = [("for j, (sp, ln, lab) in enumerate(lines): LINES.append((f'r{i}{\"abcd\"[j]}', sp, ln))", "for j, (sp, ln, lab) in enumerate(lines): LINES.append((f'r{i}{\"abcdef\"[j]}', sp, ln))"),
@@ -96,8 +96,9 @@ R = [("for nm, f in (('Australia', 'au'), ('Philippines', 'ph'), ('USA', 'us'), 
      ("ptext(cr, 'PACIFIC', 300, 1530, 40, TA_C, 1, fam='Poppins ExtraBold', sw=6); ptext(cr, 'N. AMERICA', 780, 1530, 40, TB_C, 1, fam='Poppins ExtraBold', sw=6)",
       "ptext(cr, 'OCEANIA', 300, 1530, 40, TA_C, 1, fam='Poppins ExtraBold', sw=6); ptext(cr, 'GIANTS', 780, 1530, 40, TB_C, 1, fam='Poppins ExtraBold', sw=6)"),
      ("(('h1', 'USA', sh_close, 'angry'), ('h2', 'Canada', sh_team, 'angry'), ('h3', 'Philippines', sh_low, 'shock'), ('h4', 'Australia', sh_team, 'angry'))",
-      "(('h1', 'UK', sh_close, 'angry'), ('h2', 'Canada', sh_team, 'angry'), ('h3', 'New Zealand', sh_low, 'happy'), ('h4', 'Australia', sh_team, 'angry'))"),
-     ("emoji(cr, '🌎', 860, 820,", "emoji(cr, '🤝', 860, 820,"),
+      "(('h1', 'Philippines', sh_close, 'happy'), ('h2', 'Australia', sh_team, 'happy'), ('h3', 'UK', sh_low, 'angry'), ('h4', 'Canada', sh_team, 'angry'))"),
+     ("            if k_ == 'h3': emoji(cr, '🌎', 860, 820,", "            if k_ == 'h1' and t >= w('h1', 'team'): emoji(cr, '🤝', 860, 820, 150 * pop_k(t, w('h1', 'team'), 0.3), 1)\n            if k_ == 'h3': emoji(cr, '☕', 860, 820,"),
+     ("emoji(cr, '🦘', 540, 1450,", "emoji(cr, '🍁', 540, 1450,"),
      ("    for n, x0, x1 in (('Australia', -300, 170), ('Philippines', -300, 400), ('USA', 1380, 680), ('Canada', 1380, 910)):\n        ball(cr, n, lerp(x0, x1, e), 1450 - abs(math.sin(t * 6 + x1)) * 14, 130,",
       "    for n, x1 in zip(TMEM['A'] + TMEM['B'], SIX_X):\n        x0 = -300 if x1 < 540 else 1380; ball(cr, n, lerp(x0, x1, e), 1450 - abs(math.sin(t * 6 + x1)) * 14, 85,"),
      ("slam(cr, 'TEAM PACIFIC', 540, 500, 120, TA_C, t, w('title', 'Team'))", "slam(cr, 'TEAM OCEANIA', 540, 500, 120, TA_C, t, w('title', 'Team'))"),

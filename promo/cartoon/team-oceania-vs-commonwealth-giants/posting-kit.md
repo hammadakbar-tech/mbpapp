@@ -1,11 +1,11 @@
-# Posting kit: Team Oceania 🇦🇺🇵🇭🇳🇿 vs Team Commonwealth Giants 🇬🇧🇨🇦🇿🇦 (9:16 Short, 2:35)
+# Posting kit: Team Oceania 🇦🇺🇵🇭🇳🇿 vs Team Commonwealth Giants 🇬🇧🇨🇦🇿🇦 (9:16 Short, 2:34)
 3v3, 6 rounds, a **3–3 tie**. **The most-liked comment decides the winner.** Every country says its own number, and it appears on screen as it's spoken.
 
 **Hook:**
-- 🇬🇧 "Australia, New Zealand, Philippines… you lot fancy a fight?"
+- 🇵🇭 "Australia! New Zealand! Let's team up!" (the Philippines opens the video)
+- 🇦🇺 "For once, mate! Team Oceania!"
+- 🇬🇧 "Team Oceania? You lot fancy a fight?"
 - 🇨🇦 "Sorry… but we're the giants, eh!"
-- 🇳🇿 "Australia! Do we team up… for once?"
-- 🇦🇺 "For once, mate. Team Oceania, let's go!"
 
 | # | Round | Oceania 🇦🇺🇵🇭🇳🇿 | Giants 🇬🇧🇨🇦🇿🇦 | Winner |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ Backups:
 Team Oceania vs Team Commonwealth Giants: YOU Decide! #countryballs
 ```
 ```
-"Do We Team Up… For Once?" 🇦🇺🇳🇿🇵🇭 vs 🇬🇧🇨🇦🇿🇦 #shorts
+"Australia! New Zealand! Let's Team Up!" 🇵🇭🇦🇺🇳🇿 vs 🇬🇧🇨🇦🇿🇦 #shorts
 ```
 
 **Description:**
