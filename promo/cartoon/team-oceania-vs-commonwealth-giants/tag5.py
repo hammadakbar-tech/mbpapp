@@ -54,10 +54,10 @@ ROUNDS = [
   {'UK': 1, 'New Zealand': 1, 'Canada': 1, 'Australia': 1, 'South Africa': 1, 'Philippines': 4}, 'MONTHS (APPROX.)')]
 NR = len(ROUNDS)
 NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six']
-LINES = [('h1', 'UK', "Australia, New Zealand, Philippines… you lot fancy a fight?"),
-         ('h2', 'Canada', "Sorry… but we're the giants, eh!"),
-         ('h3', 'New Zealand', "Australia! Do we team up… for once?"),
-         ('h4', 'Australia', "For once, mate. Team Oceania, let's go!"),
+LINES = [('h1', 'Philippines', "Australia! New Zealand! Let's team up!"),
+         ('h2', 'Australia', "For once, mate! Team Oceania!"),
+         ('h3', 'UK', "Team Oceania? You lot fancy a fight?"),
+         ('h4', 'Canada', "Sorry… but we're the giants, eh!"),
          ('title', None, "Team Oceania versus Team Commonwealth Giants. Six rounds. Only one team wins!")]
 RD = {}
 for i, (ttl, ic, win, lines, vw, kind, vals, unit) in enumerate(ROUNDS, 1):
@@ -391,12 +391,13 @@ def team_intro(cr, t):
         for j, n in enumerate(TMEM[tm]): ball(cr, n, lerp(-300 if j == 0 else 1380, 330 + j * 420, k), y + 60, 120, 'angry', 0, 0.4 if j == 0 else -0.4)
     C.draw_captions(cr, t, 1760)
 def draw_hook(cr, t):
-    for k_, nm, shot, mood in (('h1', 'UK', sh_close, 'angry'), ('h2', 'Canada', sh_team, 'angry'), ('h3', 'New Zealand', sh_low, 'happy'), ('h4', 'Australia', sh_team, 'angry')):
+    for k_, nm, shot, mood in (('h1', 'Philippines', sh_close, 'happy'), ('h2', 'Australia', sh_team, 'happy'), ('h3', 'UK', sh_low, 'angry'), ('h4', 'Canada', sh_team, 'angry')):
         b = bt(k_)
         if b['start'] <= t < b['end']:
             shot(cr, t, b, nm, b['start'], b['end'], mood)
-            if k_ == 'h3': emoji(cr, '🤝', 860, 820, 150 * pop_k(t, b['l0'], 0.3), 1)
-            if k_ == 'h4': emoji(cr, '🦘', 540, 1450, 140 * pop_k(t, b['l0'] + 0.4, 0.3), 1)
+            if k_ == 'h1' and t >= w('h1', 'team'): emoji(cr, '🤝', 860, 820, 150 * pop_k(t, w('h1', 'team'), 0.3), 1)
+            if k_ == 'h3': emoji(cr, '☕', 860, 820, 150 * pop_k(t, b['l0'], 0.3), 1)
+            if k_ == 'h4': emoji(cr, '🍁', 540, 1450, 140 * pop_k(t, b['l0'] + 0.4, 0.3), 1)
             streaks(cr, 1 - ease_out(prog(t, b['start'], b['start'] + 0.2))); return True
     return False
 def draw_title(cr, t):
