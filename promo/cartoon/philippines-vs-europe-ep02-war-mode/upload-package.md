@@ -55,6 +55,7 @@ countryballs, philippines vs europe, philippines war mode, philippine flag flipp
 **Thumbnails** (*Test & compare*):
 - `thumbnails/thumb-A-warmode.png`: a war-mode Philippines vs a wall of 10 shocked European balls, "EPISODE 2".
 - `thumbnails/thumb-B-flip.png`: PEACE → WAR MODE, "PHILIPPINES vs EUROPE 2".
+- `thumbnails/thumb-C-who-beat-me.png`: a shocked, sweating war-mode Philippines vs three mystery shadow balls with "?" marks: "WAR MODE… LOST?!" / "WHO BEAT ME?". A curiosity gap, with no names given away.
 
 **Settings:**
 - not made for kids · Education · altered content No · location Philippines;
