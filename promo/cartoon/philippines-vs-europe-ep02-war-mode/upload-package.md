@@ -103,3 +103,38 @@ WAR MODE activated 🇵🇭🔄 The Philippines vs 10 more European countries…
 - **Rubik's Cube:** Ernő Rubik, 1974. **Lake Hévíz:** the largest swimmable thermal lake.
 - **Croatia:** 1,246 islands, islets and rocks; coastline 5,835 km (CIA); 2018 World Cup runner-up.
 - **Mountains:** Dufourspitze 4,634 m; Grossglockner 3,798 m; Mount Apo 2,954 m.
+
+## Facebook and TikTok captions, SEO version (use these instead of the short ones above)
+
+### Facebook (16:9 MP4 as a video post, or the 9:16 file as a Reel with `cover-9x16.png`)
+**Title:** `Philippines vs Europe 2: WAR MODE 🇵🇭🔄 10 Countries, 1 by 1 | Countryballs`
+```
+You asked for it… the Philippines flipped its flag to WAR MODE 🇵🇭🔄 and took on 10 MORE European countries, one by one! ⚔️
+🇸🇪 Sweden · 🇨🇭 Switzerland · 🇳🇴 Norway · 🇧🇪 Belgium · 🇦🇹 Austria · 🇩🇰 Denmark · 🇫🇮 Finland · 🇨🇿 Czechia · 🇭🇺 Hungary · 🇭🇷 Croatia
+
+5 rounds each: islands, coastline, chocolate, saunas, lakes, castles and more. Real facts, countryballs style 🎓
+👀 Guess the final record before the end! Did WAR MODE work?
+
+Which region should the Philippines fight in EPISODE 3? 🌏 Asia · 🌎 the Americas · 🌍 Africa 👇
+Follow GeoBall Wars for the next episode!
+
+#countryballs #philippines #pinoy #europe #geography #warmode #countrycomparison
+```
+- **Pinned comment:** `WAR MODE record: 7–3 🇵🇭🔄 Who should we fight in Episode 3? Asia, the Americas or Africa? 👇`
+- **Share it to** Filipino pages and groups with: *"Pinoy fans, did War Mode work? 🇵🇭🔥"*
+
+### TikTok (9:16 `philippines-vs-europe-ep02-vertical-9x16.mp4`, cover `cover-9x16.png`)
+TikTok shows only ~80 characters before "more", so the hook comes first:
+```
+WAR MODE: ON 🇵🇭🔄 The Philippines vs 10 MORE European countries… did the flipped flag win? 👀 Ep 2 #countryballs #philippines #pinoy #warmode #europe #fyp
+```
+Backup hashtag sets for reposts:
+- `#countryball #philippines #pinoy #geography #learnontiktok`
+- `#countryballs #sweden #norway #finland #europe #fyp`
+
+- **On-screen text** for the first 3 s: `PHILIPPINES 🇵🇭🔄 WAR MODE vs EUROPE`
+- **Pinned comment:** `7 wins… 3 losses 👀 Who beat War Mode? Wrong answers only 👇`
+- **Engagement trick:** reply to a "Who beat you?" comment with a video reply showing the loss to Sweden. TikTok counts it as a new video.
+
+### When
+7–9 pm Manila (11:00–13:00 UTC) on both, the same day as YouTube. That's also late evening in Sydney.
