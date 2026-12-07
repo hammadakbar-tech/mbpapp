@@ -195,7 +195,7 @@ def main():
     segs, audio, dur = build(out)
     for s in segs: print(f"{s['key']:6} {s['t0']:6.2f}-{s['t1']:6.2f}")
     print('dur', round(dur, 2))
-    S.W, S.H = W, H; draw = lambda cr, t: frame(cr, t, segs)
+    S.W, S.H, S.SR = W, H, SR; draw = lambda cr, t: frame(cr, t, segs)
     if '--preview' in sys.argv:
         surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(surf)
         for ts in sys.argv[sys.argv.index('--preview') + 1].split(','): cr.identity_matrix(); draw(cr, float(ts)); surf.write_to_png(f'{out}/pv_{ts}.png')

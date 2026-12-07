@@ -181,11 +181,12 @@ def frame(cr, t, segs, out):
 
 def main():
     data, src, out = sys.argv[1:4]
+    S.SR = SR                     # load voices at the same rate the mix uses
     for c in ('au', 'ca', 'in', 'jp', 'ph'): B.FL[c] = cairo.ImageSurface.create_from_png(os.path.join(data, 'flags', c + '.png'))
     segs, voice, dur = build(data, src, out)
     for s in segs: print(f"{s['key']} {s['t0']:6.2f}-{s['t1']:6.2f}")
     print('dur', round(dur, 2))
-    S.W, S.H = W, H
+    S.W, S.H, S.SR = W, H, SR   # one sample rate for voices and mix (was 44.1k vs 48k)
     draw = lambda cr, t: frame(cr, t, segs, out)
     if '--preview' in sys.argv:
         surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(surf)

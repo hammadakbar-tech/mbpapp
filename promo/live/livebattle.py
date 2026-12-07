@@ -239,7 +239,7 @@ def main():
         ev.append(('whoosh', max(0, s['t0'] - 0.25)))
         if s['kind'] == 'vote': ev += [('pop', s['t0'] + k) for k in range(int(VOTE))] + [('ding', s['t1'] - 0.05)]
         if s['kind'] == 'r' and ROUNDS[s['ri']][4]: ev += [('boom', at(s, ROUNDS[s['ri']][5])), ('ding', at(s, ROUNDS[s['ri']][5]) + 0.05)]
-    S.W, S.H = W, H
+    S.W, S.H, S.SR = W, H, SR   # one sample rate for voices and mix (was 44.1k vs 48k)
     S.write_wav(f'{out}/live.wav', S.sfx_track(dur, ev, v, 0.0))
     nfr = int(dur * FPS); workers = os.cpu_count() or 4; b = np.linspace(0, nfr, workers * 2 + 1).astype(int)
     parts = [(int(x), int(y), f'{out}/part{k:02d}.mp4') for k, (x, y) in enumerate(zip(b[:-1], b[1:]))]
