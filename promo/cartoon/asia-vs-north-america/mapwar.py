@@ -125,14 +125,28 @@ def country_path(cr, code):
             if s_.max() + off < LON0 - 5 or s_.min() + off > LON1 + 5: continue
             ring_path(cr, s_, lat, off)
 
+# ---------- voices: the same pipeline as the earlier videos (natural pauses kept, only lead/tail silence trimmed) ----------
+import china as CH, time as _time
+_WV = {}
+def voice_line(text, voice, rate):
+    if 'wv' not in _WV: _WV['wv'] = CH.WordVoice(os.path.join(OUT, 'wordvoice'))
+    CH.VOICE, CH.RATE = voice, rate
+    for k in range(6):
+        try:
+            a, words = _WV['wv'].get(text)
+            if len(words): return a, words
+        except Exception: pass
+        _time.sleep(2 + 2 * k)
+    raise RuntimeError('voice failed: ' + text)
+
 # ---------- timeline ----------
 SEGS = []
 def build():
     os.makedirs(OUT, exist_ok=True); segs, audio, t = [], [], 0.0
     def say(key, who, txt, tail, **kw):
         nonlocal t
-        v, r = (C[who][2], '+6%') if who else NARR
-        p = f'{OUT}/{key}.mp3'; words = tts(txt, v, r, p); sig = load(p); sig, words = tighten(sig, words); sig = sig / max(1e-6, np.abs(sig).max()) * 0.9
+        v, r = (C[who][2], '+4%') if who else NARR
+        sig, words = voice_line(txt, v, r); sig = sig.astype(float); sig = sig / max(1e-6, np.abs(sig).max()) * 0.9
         segs.append(dict(key=key, who=who, text=txt, t0=t, l0=t, l1=t + len(sig) / SR, words=[(t + a, t + b, x) for a, b, x in words], **kw))
         audio.append((t, sig)); t += len(sig) / SR + tail; segs[-1]['t1'] = t
     say('h1', HOOK[0][0], HOOK[0][1], 0.1, kind='hook')
@@ -469,7 +483,7 @@ def main():
     for s in SEGS:
         if s['kind'] in ('card', 'ad', 'adclip', 'battle'): ev.append(('whoosh', max(0, s['t0'] - 0.25)))
         if s['kind'] == 'line' and s['key'].endswith('y'): tw_ = win_time(s['di']); ev += [('whoosh', tw_ - 0.9), ('boom', tw_), ('ding', tw_ + 0.05)]
-    S.W, S.H = W, H
+    S.W, S.H, S.SR = W, H, SR   # one sample rate for voices and mix (was 44.1k vs 48k)
     S.write_wav(f'{OUT}/mix.wav', S.sfx_track(dur, ev, v, 0.0))
     nfr = int(dur * FPS); workers = os.cpu_count() or 4; b = np.linspace(0, nfr, workers * 3 + 1).astype(int)
     parts = [(int(x), int(y), f'{OUT}/part{k:02d}.mp4') for k, (x, y) in enumerate(zip(b[:-1], b[1:]))]

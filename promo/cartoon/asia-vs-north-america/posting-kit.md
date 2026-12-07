@@ -1,6 +1,6 @@
 # Posting kit: ASIA vs NORTH AMERICA, the map battlefield
 Two videos from the same battle:
-- **Short (9:16, 1:21):** 4v4, 🇵🇭🇯🇵🇮🇳🇰🇷 vs 🇺🇸🇨🇦🇲🇽🇨🇺. 6 duels, 3–3.
+- **Short (9:16, 1:34):** 4v4, 🇵🇭🇯🇵🇮🇳🇰🇷 vs 🇺🇸🇨🇦🇲🇽🇨🇺. 6 duels, 3–3.
 - **16:9 episode (~2:20):** 6v6, adds 🇮🇩🇻🇳 vs 🇯🇲🇵🇦. 12 duels, 6–6.
 
 The whole video plays on a **Pacific-centred world map**: Asia on the left, North America on the right, the Pacific as no-man's-land.
