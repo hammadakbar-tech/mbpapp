@@ -1,7 +1,7 @@
 # Posting kit: ASIA vs NORTH AMERICA, the map battlefield
 Two videos from the same battle:
 - **Short (9:16, 1:34):** 4v4, 🇵🇭🇯🇵🇮🇳🇰🇷 vs 🇺🇸🇨🇦🇲🇽🇨🇺. 6 duels, 3–3.
-- **16:9 episode (~2:20):** 6v6, adds 🇮🇩🇻🇳 vs 🇯🇲🇵🇦. 12 duels, 6–6.
+- **16:9 episode (2:45):** 6v6, adds 🇮🇩🇻🇳 vs 🇯🇲🇵🇦. 12 duels, 6–6.
 
 The whole video plays on a **Pacific-centred world map**: Asia on the left, North America on the right, the Pacific as no-man's-land.
 - For every duel, the camera flies to the two countries, and each says its **own number** (shown on screen as it's spoken).
@@ -53,6 +53,14 @@ ASIA 🇵🇭🇯🇵🇮🇳🇰🇷🇮🇩🇻🇳 vs NORTH AMERICA 🇺🇸�
 🎮 Play SPARKWIT, our free trivia quiz game 👉 https://play.google.com/store/apps/details?id=com.sparkwit.app
 
 0:00 Asia, let's go! / North America, form up!
+0:21 Coastline & Islands
+0:40 People & Olympic Baseball
+0:59 Islands & Size
+1:17 Quick break: Sparkwit
+1:27 Coffee & World Cup Hosts
+1:50 Living Longer & Olympic Golds
+2:10 Tallest Mountain & Living Longer
+2:33 6–6! YOU decide the winner
 🔔 Subscribe to GeoBall Wars: countries battle, YOU pick the winner.
 #countryballs #asia #northamerica #geography #countrycomparison
 ```
