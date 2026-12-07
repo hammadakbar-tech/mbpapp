@@ -42,6 +42,7 @@ LINES = [
     ('c3', None, "Round three: tourists. Thailand versus Cambodia!"),
     ('r3a', 'TB', "About six point seven million tourists. And Angkor Wat!"),
     ('r3b', 'TA', "About thirty five million a year! Sawasdee!"),
+    ('ad', None, "Quick break! How quick is your wit? Play Sparkwit, the fast trivia quiz game. Download it free, link in bio!"),
     ('c4', None, "Round four: coastline. Malaysia versus Laos!"),
     ('r4a', 'TB', "Coastline? Zero. I'm landlocked!"),
     ('r4b', 'TA', "Four thousand six hundred and seventy five kilometres!"),
@@ -68,7 +69,7 @@ SHOTS = {
 C.BEATS = [(k, s, None, None, None, None, None) for k, _, s in LINES]; C.HOOK = ('h1', 'h2', 'h3')
 C.SAY = {None: {}}
 C.HOT = ('tigers', 'dragons', 'tie', 'liked', 'comment', 'subscribe', 'winner', 'wins')
-C.TAIL_OVERRIDE = {'h1': 0.12, 'h2': 0.15, 'h3': 0.3, 'title': 0.5, 'e1': 0.3, 'e2': 0.35, 'cta': 3.6, **{f'c{i}': 0.15 for i in range(1, NR + 1)},
+C.TAIL_OVERRIDE = {'ad': 1.0, 'h1': 0.12, 'h2': 0.15, 'h3': 0.3, 'title': 0.5, 'e1': 0.3, 'e2': 0.35, 'cta': 3.6, **{f'c{i}': 0.15 for i in range(1, NR + 1)},
                    **{k: 0.25 for k, s, _ in LINES if s and k[0] == 'r'}, **{RD[i][2][0]: 1.0 for i in RD}}
 bt, w = C.bt, C.w
 VOICE_OF = {C.say(k, s): ((CN[pair_for_key(k)[0 if sp == 'TA' else 1]][1], '+6%') if sp else NARR) for k, sp, s in LINES}
@@ -1047,6 +1048,88 @@ def render_frame(cr, t):
             dx = sgn * k * (260 - q * 40); cr.set_source_surface(sf, dx, 0); cr.paint_with_alpha(0.22 if q < 5 else 1.0 - 0.6 * k)
         return
     _rf_base(cr, t)
+
+# ---------- engaging stat backgrounds: live split-screen of the two duelling countries ----------
+_SPLIT = {}
+def arena(cr, t, tint=None):
+    """Left = this duel's Tiger country scene, right = the Dragon country scene (soft focus), split by a glowing neon diagonal,
+    with a sweeping spotlight and drifting sparks. Changes every duel."""
+    m, f = 120, 3
+    if 'surf' not in _SPLIT: _SPLIT['surf'] = cairo.ImageSurface(cairo.FORMAT_ARGB32, (W + 2 * m) // f, (H + 2 * m) // f)
+    for side, code, col in ((0, CUR['TA'], PH_C), (1, CUR['TB'], VN_C)):
+        sm = _SPLIT['surf']; c2 = cairo.Context(sm); c2.scale(1 / f, 1 / f); c2.translate(m, m); SETS[code](c2, t + side * 3)
+        cr.save(); cr.new_path()
+        if side == 0: cr.move_to(0, 0); cr.line_to(640, 0); cr.line_to(440, H); cr.line_to(0, H)
+        else: cr.move_to(640, 0); cr.line_to(W, 0); cr.line_to(W, H); cr.line_to(440, H)
+        cr.close_path(); cr.clip(); cr.translate(-m - (90 if side == 0 else -90), -m); cr.scale(f, f)
+        pat = cairo.SurfacePattern(sm); pat.set_filter(cairo.FILTER_BILINEAR); cr.set_source(pat); cr.paint(); cr.restore()
+    cr.set_source_rgba(0.02, 0.02, 0.08, 0.42); cr.paint()                      # darken so numbers stay readable
+    for side, col in ((0, tint or PH_C), (1, tint or VN_C)):
+        glow(cr, 0 if side == 0 else W, H * 0.55, 900, col, 0.35)
+    for w_, a in ((26, 0.25), (12, 0.6), (5, 1.0)):                             # neon divider
+        g = cairo.LinearGradient(640, 0, 440, H); g.add_color_stop_rgba(0, *PH_C, a); g.add_color_stop_rgba(0.5, 1, 1, 1, a); g.add_color_stop_rgba(1, *VN_C, a)
+        cr.new_path(); cr.move_to(640, 0); cr.line_to(440, H); cr.set_source(g); cr.set_line_width(w_); cr.stroke()
+    a = -math.pi / 2 + 0.7 * math.sin(t * 0.7)                                 # sweeping spotlight
+    cr.new_path(); cr.move_to(540, 1900); cr.line_to(540 + 2200 * math.cos(a - 0.09), 1900 + 2200 * math.sin(a - 0.09)); cr.line_to(540 + 2200 * math.cos(a + 0.09), 1900 + 2200 * math.sin(a + 0.09)); cr.close_path(); cr.set_source_rgba(1, 1, 0.9, 0.07); cr.fill()
+    for q in range(40):                                                         # sparks
+        ph = (t * 0.25 + q * 0.137) % 1; x = (q * 131) % W + 30 * math.sin(t + q); y = H - ph * H
+        cr.new_path(); cr.arc(x, y, 2.5 + q % 3, 0, 6.283); cr.set_source_rgba(*(PH_C if q % 2 else VN_C), 0.7 * (1 - ph)); cr.fill()
+    vignette(cr, 0.5)
+
+# ---------- ad break: Sparkwit ----------
+SPARK = {}
+def _icon():
+    if 'icon' not in SPARK: SPARK['icon'] = cairo.ImageSurface.create_from_png(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'sparkwit-icon.png'))
+    return SPARK['icon']
+def icon_at(cr, x, y, size, rot=0.0):
+    ic = _icon(); s = size / ic.get_width(); cr.save(); cr.translate(x, y); cr.rotate(rot); cr.scale(s, s)
+    rrect(cr, -256, -256, 512, 512, 110); cr.clip(); cr.translate(-256, -256); cr.set_source_surface(ic, 0, 0); cr.paint(); cr.restore()
+def draw_ad(cr, t):
+    b = bt('ad'); k0 = ease_out(prog(t, b['start'], b['start'] + 0.35))
+    g = cairo.LinearGradient(0, 0, W, H); g.add_color_stop_rgb(0, 0.36, 0.2, 0.95); g.add_color_stop_rgb(0.6, 0.62, 0.25, 0.95); g.add_color_stop_rgb(1, 1, 0.35, 0.55); cr.set_source(g); cr.paint()
+    for j in range(30):                                                         # rotating rays + sparkles
+        a = j / 30 * 2 * math.pi + t * 0.3; cr.new_path(); cr.move_to(540, 900); cr.line_to(540 + 2400 * math.cos(a), 900 + 2400 * math.sin(a)); cr.line_to(540 + 2400 * math.cos(a + 0.08), 900 + 2400 * math.sin(a + 0.08)); cr.close_path(); cr.set_source_rgba(1, 1, 1, 0.06); cr.fill()
+    for q in range(26): emoji(cr, '✨', (q * 173) % W, (q * 271 + t * 60) % H, 40 + q % 3 * 14, 0.6)
+    rrect(cr, 40, 140, 300, 70, 35); cr.set_source_rgba(0, 0, 0, 0.35); cr.fill(); ptext(cr, 'QUICK BREAK', 190, 188, 34, WHITE, 1, fam='Poppins ExtraBold', sw=0, shadow=False)
+    ts = w('ad', 'Sparkwit') - 0.15
+    if t >= ts:                                                                 # icon + name slam
+        k = pop_k(t, ts, 0.4); icon_at(cr, 540, 470, 300 * k, 0.08 * math.sin(t * 3))
+        slam(cr, 'SPARKWIT', 540, 720, 130, WHITE, t, ts + 0.1)
+    tk_ = w('ad', 'Quick') - 0.1
+    if t < w('ad', 'How') - 0.1 and t >= tk_: slam(cr, 'QUICK BREAK!', 540, 760, 140, WHITE, t, tk_); emoji(cr, '⏸️', 540, 1000, 160 * pop_k(t, tk_, 0.3), 1)
+    tq = w('ad', 'wit') - 0.1
+    if t < ts and t >= tq: slam(cr, 'HOW QUICK IS YOUR WIT?', 540, 560, 84, WHITE, t, tq, maxw=980)
+    tt = w('ad', 'trivia') - 0.1
+    if t >= tt:                                                                 # phone mock-up with a geography question
+        kk = ease_out(prog(t, tt, tt + 0.45)); y0 = lerp(1900, 1180, kk)
+        cr.save(); cr.translate(540, y0); cr.rotate(-0.05)
+        rrect(cr, -250, -330, 500, 660, 60); cr.set_source_rgb(0.08, 0.08, 0.14); cr.fill()
+        rrect(cr, -228, -306, 456, 612, 44); g2 = cairo.LinearGradient(0, -306, 0, 306); g2.add_color_stop_rgb(0, 0.45, 0.3, 1); g2.add_color_stop_rgb(1, 0.85, 0.35, 0.8); cr.set_source(g2); cr.fill()
+        ptext(cr, 'GEOGRAPHY · ×3 🔥'.replace(' 🔥', ''), 0, -250, 30, (1, 0.85, 0.3), 1, fam='Poppins ExtraBold', sw=0, shadow=False)
+        rrect(cr, -200, -220, 400, 120, 22); cr.set_source_rgb(1, 1, 1); cr.fill()
+        ptext(cr, 'Most islands?', 0, -150, 40, INK, 1, fam='Poppins ExtraBold', sw=0, shadow=False)
+        for j, (lab, ok) in enumerate((('Indonesia', True), ('Philippines', False), ('Japan', False))):
+            yy = -60 + j * 95; pick = ok and t >= tt + 1.0
+            rrect(cr, -200, yy - 38, 400, 76, 38); cr.set_source_rgb(*((0.2, 0.8, 0.45) if pick else (1, 1, 1))); cr.fill()
+            ptext(cr, lab, 0, yy + 13, 36, WHITE if pick else INK, 1, fam='Poppins ExtraBold', sw=0, shadow=False)
+        bar = clamp(1 - (t - tt) / 4.0); rrect(cr, -200, 250, 400 * bar, 16, 8); cr.set_source_rgb(1, 0.85, 0.3); cr.fill()
+        cr.restore()
+    td = w('ad', 'Download') - 0.1
+    if t >= td:
+        k = pop_k(t, td, 0.3); pulse = 1 + 0.05 * math.sin(t * 8); cr.save(); cr.translate(540, 1640); cr.scale(k * pulse, k * pulse)
+        rrect(cr, -330, -70, 660, 130, 65); cr.set_source_rgb(0.12, 0.85, 0.45); cr.fill(); ptext(cr, 'DOWNLOAD FREE', 0, 22, 64, WHITE, 1, sw=0, shadow=False); cr.restore()
+    tb = w('ad', 'bio') - 0.15
+    if t >= tb:
+        k = pop_k(t, tb, 0.3); chip(cr, 'LINK IN BIO', 540, 1790, 52, WHITE, INK, k, 1)
+        emoji(cr, '👆', 820, 1790 + 12 * math.sin(t * 8), 90 * k, 1)
+    if t < td: C.draw_captions(cr, t, 1740)
+    f = 1 - prog(t, b['start'], b['start'] + 0.15)
+    if f > 0: cr.set_source_rgba(1, 1, 1, 0.7 * f); cr.paint()
+_rf_ad = render_frame
+def render_frame(cr, t):
+    b = next((x for x in C.TL['beats'] if x['start'] <= t < x['end']), C.TL['beats'][-1])
+    if b['key'] == 'ad': CT[0] = t; draw_ad(cr, t); return
+    _rf_ad(cr, t)
 
 if __name__ == '__main__':
     main()
