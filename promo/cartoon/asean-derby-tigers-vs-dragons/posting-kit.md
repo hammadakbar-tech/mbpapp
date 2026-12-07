@@ -44,6 +44,7 @@ ASEAN DERBY 4v4 🐯 vs 🐉 Who Wins? #countryballs
 ```
 ASEAN DERBY 4v4! 🐯 Team Tigers (🇵🇭 Philippines, 🇻🇳 Vietnam, 🇹🇭 Thailand, 🇲🇾 Malaysia) vs 🐉 Team Dragons (🇮🇩 Indonesia, 🇸🇬 Singapore, 🇰🇭 Cambodia, 🇱🇦 Laos), with 6 head-to-head duels: islands, coastline, tourists, money and volcanoes!
 It ends 3–3… 👍 the MOST-LIKED comment picks the winner. Comment your team!
+🎮 Play SPARKWIT, our free trivia quiz game 👉 https://play.google.com/store/apps/details?id=com.sparkwit.app
 🔔 Subscribe to GeoBall Wars: countries battle, YOU pick the winner.
 
 #countryballs #asean #philippines #vietnam #thailand #malaysia #indonesia #singapore #shorts
@@ -59,6 +60,7 @@ countryballs, asean countryballs, philippines vs indonesia, vietnam vs singapore
 It's 3–3 😱 The MOST-LIKED reply to this comment wins!
 Reply 🐯 TEAM TIGERS 🇵🇭🇻🇳🇹🇭🇲🇾 or 🐉 TEAM DRAGONS 🇮🇩🇸🇬🇰🇭🇱🇦 👇
 Winner announced in the next video!
+🎮 Play SPARKWIT, our free trivia quiz game 👉 https://play.google.com/store/apps/details?id=com.sparkwit.app
 ```
 **Moderation tip:** this is an 8-country fan fight, so turn on *Hold potentially inappropriate comments for review* and reply early to keep it friendly.
 
@@ -70,6 +72,7 @@ ASEAN DERBY 4v4! 🐯 vs 🐉
 🇵🇭🇻🇳🇹🇭🇲🇾 TEAM TIGERS vs TEAM DRAGONS 🇮🇩🇸🇬🇰🇭🇱🇦
 🏝️ Islands · 🏖️ Coastline · 🧳 Tourists · 💰 Money · 🌋 Volcanoes
 It's 3–3! 👍 The most-liked comment decides. Which team are you? 👇
+🎮 Play SPARKWIT, our free trivia quiz game 👉 https://play.google.com/store/apps/details?id=com.sparkwit.app
 #countryballs #asean #philippines #indonesia #vietnam #thailand #malaysia #singapore
 ```
 Share it to Filipino, Indonesian, Malaysian and Thai meme or geography groups with: *"Which team wins? 🐯 or 🐉"*
@@ -79,6 +82,11 @@ Share it to Filipino, Indonesian, Malaysian and Thai meme or geography groups wi
 ASEAN DERBY 4v4 🐯🇵🇭🇻🇳🇹🇭🇲🇾 vs 🐉🇮🇩🇸🇬🇰🇭🇱🇦 "You took Vietnam AND Thailand?!" 😂 3–3… most-liked comment wins 👇 #countryballs #asean #pinoy #fyp
 ```
 On-screen text for the first 3 s: `ASEAN DERBY 4v4 🐯 vs 🐉`
+
+**TikTok pinned comment** (the caption link isn't clickable on TikTok):
+```
+🎮 Download SPARKWIT, our free trivia quiz game! Link in bio 👆 or search "Sparkwit" on Google Play
+```
 
 ## Facts (for replying to comments)
 - **Islands:** Philippines 7,641 (NAMRIA); Indonesia 17,000+ (the world's largest archipelagic country; official counts ~17,000–17,500).
