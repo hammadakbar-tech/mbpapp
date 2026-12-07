@@ -22,7 +22,8 @@ ASIA, NAM = ['fr'], ['ca']                    # side 'A' = France, side 'N' = Ca
 TA, TN = 'FRANCE', 'CANADA'
 # duel: (A, N, title, winner, (A line, cue word), (N line, cue word), who speaks second, win word, values (A, N), labels (A, N))
 # Sources: size INSEE (metropolitan) / Statistics Canada; population INSEE Jan 2025 / Statistics Canada 2025;
-# coastline CIA World Factbook; FIFA; IOC men's ice hockey; life expectancy INSEE 2024 / Statistics Canada 2023.
+# coastline CIA World Factbook; FIFA; IOC men's ice hockey; life expectancy INSEE 2024 / Statistics Canada 2023;
+# military budget SIPRI fact sheet April 2026 (2025 spending, current US$).
 DUELS = {
  'size': ('fr', 'ca', 'SIZE', 'N', ("I'm five hundred and fifty thousand square kilometres!", 'five'), ("Sorry… almost ten million!", 'ten'), 'N', 'million',
           (0.55, 9.98), ('0.55M KM²', '9.98M KM²')),
@@ -34,17 +35,20 @@ DUELS = {
         (2, 0), ('2 TITLES', '0')),
  'hockey': ('fr', 'ca', 'OLYMPIC HOCKEY GOLDS', 'N', ("Olympic hockey gold? Zero, for now!", 'Zero'), ("Nine men's hockey golds at the Olympics!", 'Nine'), 'N', 'Olympics',
             (0, 9), ('0', '9 GOLDS')),
+ 'mil': ('fr', 'ca', 'MILITARY BUDGET', 'A', ("Sixty eight billion dollars! France wins the war!", 'Sixty'), ("Thirty seven and a half billion dollars, eh!", 'Thirty'), 'A', 'war',
+         (68.0, 37.5), ('$68.0 BILLION', '$37.5 BILLION')),
  'life': ('fr', 'ca', 'LIVING LONGER', 'A', ("The French live to about eighty three!", 'eighty'), ("Canadians live to about eighty two!", 'eighty'), 'A', 'three',
           (82.9, 81.7), ('~83 YEARS', '~82 YEARS')),
 }
-ORDER = ['size', 'ppl', 'coast', 'wc', 'hockey', 'life']
-AD_AFTER = None                                  # Sparkwit ad plays at the very end
+ORDER = ['size', 'ppl', 'coast', 'wc', 'hockey', 'life', 'mil']
+AD_AFTER = 6                                     # 3-3, then 'final decider after the break', the Sparkwit ad, then the decider
 NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
-TIE = len(ORDER) // 2
+TIE = 3                                          # score after duel 6; France takes the decider 4-3
 HOOK = [('fr', "Bonjour Canada! France is ready for battle!", 'battle', 'FRANCE!'), ('ca', "Sorry France, but Canada is ready too, eh!", 'ready', 'CANADA!')]
 BATTLE = "France versus Canada. The Atlantic is the battlefield!"
-END = [('fr', f"{NUMW[TIE].capitalize()} all?! It's a tie!"), ('ca', "Then let the comments decide!")]
-CTA = "The most liked comment decides the winner. Comment your team, and subscribe!"
+TEASE = "Three all! The final decider, military budget, is right after this quick break!"
+END = [('fr', "Four, three! Vive la France!"), ('ca', "Sorry… rematch soon, eh?")]
+CTA = "France wins the war! Do you agree? Comment your team, and subscribe!"
 
 # ---------- map ----------
 LON0, LON1, LAT0, LAT1 = -100.0, 75.0, 18.0, 84.0       # shifted lon range (centre 50°W, the Atlantic), latitude range
@@ -141,16 +145,17 @@ def build():
         first, sec = (('N', ln), ('A', la)) if second == 'A' else (('A', la), ('N', ln))
         say(f'd{i}x', a if first[0] == 'A' else n, first[1][0], 0.15, kind='line', di=i, side=first[0])
         say(f'd{i}y', a if sec[0] == 'A' else n, sec[1][0], 1.3, kind='line', di=i, side=sec[0])
-    say('e1', END[0][0], END[0][1], 0.2, kind='end1')
-    say('e2', END[1][0], END[1][1], 0.2, kind='end2')
-    say('cta', None, CTA, 1.2, kind='cta')
-    if True:                                                                 # real Sparkwit trailer, 10 s cut, with its own music
-            import wave
+        if i == AD_AFTER:
+            say('tease', None, TEASE, 0.5, kind='tease')
+            import wave                                                      # real Sparkwit trailer, 10 s cut, with its own music
             td = os.path.join(DATA, '..', 'trailer'); nf = len([f for f in os.listdir(os.path.join(td, 'fr_' + MODE)) if f.endswith('.png')])
             with wave.open(os.path.join(td, 'cut.wav')) as wv: sig = np.frombuffer(wv.readframes(wv.getnframes()), '<i2').astype(float) / 32768
             sig = sig / max(1e-6, np.abs(sig).max()) * 0.75
             t += 0.2; segs.append(dict(key='ad', kind='adclip', who=None, text='', t0=t - 0.2, l0=t, l1=t + nf / FPS, t1=t + nf / FPS + 0.3, words=[], nf=nf, dir=os.path.join(td, 'fr_' + MODE)))
             audio.append((t, sig)); t += nf / FPS + 0.3
+    say('e1', END[0][0], END[0][1], 0.2, kind='end1')
+    say('e2', END[1][0], END[1][1], 0.2, kind='end2')
+    say('cta', None, CTA, 3.0, kind='cta')
     return segs, audio, t
 def at(s, word, n=0):
     w = word.lower(); ex = [a for a, b, x in s['words'] if x.lower().strip('?!.,…') == w]
@@ -160,6 +165,14 @@ def at(s, word, n=0):
 def seg(key): return next(s for s in SEGS if s['key'] == key)
 def duel_of(i): return DUELS[ORDER[i - 1]]
 def win_time(i): s = seg(f'd{i}y'); return at(s, duel_of(i)[7])
+def hits_before(t):
+    """[(time, loser code, duel index)] for every comet that has landed by t."""
+    out = []
+    for i in range(1, len(ORDER) + 1):
+        tw_ = win_time(i)
+        if t >= tw_: d = duel_of(i); out.append((tw_, d[1] if d[3] == 'A' else d[0], i))
+    return out
+def wounds(code, t): return sum(1 for tw_, c, _ in hits_before(t) if c == code and t >= tw_ + 0.35)
 def score_at(t):
     a = n = 0
     for i in range(1, len(ORDER) + 1):
@@ -175,7 +188,7 @@ def view_for(t, s):
     """(centre lon, centre lat, degrees visible across) the camera aims at for this segment."""
     whole = (-14, 52, 168) if MODE == 'long' else (0, 55, 124)      # Atlantic in the middle, France and eastern Canada both in shot
     if s['kind'] == 'line': return focus(s['who'])
-    if s['kind'] in ('hook', 'battle', 'cta', 'end1', 'end2', 'ad', 'adclip'): return whole
+    if s['kind'] in ('hook', 'battle', 'cta', 'end1', 'end2', 'ad', 'adclip', 'tease'): return whole
     d = duel_of(s['di']); cent = GEO['cent']
     xa0, xa1, ya0, ya1 = cent[d[0] + '_bb']; xn0, xn1, yn0, yn1 = cent[d[1] + '_bb']
     x0, x1 = min(xa0, xn0), max(xa1, xn1); y0, y1 = min(ya0, yn0), max(ya1, yn1)
@@ -198,7 +211,10 @@ def cam_at(t):
     return v[0] + 0.6 * math.sin(t * 0.9) + 0.3 * math.sin(t * 2.1), v[1] + 0.4 * math.sin(t * 1.3 + 1), span
 def apply_cam(cr, t):
     lon, lat, span = cam_at(t); sc = W / (span * P); cx, cy = mxy(lon, lat)
-    cr.translate(W / 2, H / 2 + (120 if MODE == 'short' else 0)); cr.rotate(0.004 * math.sin(t * 0.8)); cr.scale(sc, sc); cr.translate(-cx, -cy)
+    sh = 0.0
+    for tw_, _, _ in hits_before(t): sh = max(sh, 1 - (t - tw_) / 0.55)
+    sx_, sy_ = (sh * 26 * math.sin(t * 91), sh * 22 * math.cos(t * 73)) if sh > 0 else (0, 0)
+    cr.translate(W / 2 + sx_, H / 2 + (120 if MODE == 'short' else 0) + sy_); cr.rotate(0.004 * math.sin(t * 0.8) + sh * 0.012 * math.sin(t * 57)); cr.scale(sc, sc); cr.translate(-cx, -cy)
     return sc
 
 # ---------- drawing helpers ----------
@@ -228,6 +244,55 @@ def captions(cr, t, s, y):
     cr.restore()
 def front_x(t):
     a, n = score_at(t); return 22 - (a - n) * 7                                    # shifted lon of the front line (mid-Atlantic); the leader pushes it toward the other
+def crater_xy(code, i):
+    """A spot inside the loser's country for hit number i (deterministic, so the scar stays put)."""
+    cx, cy = GEO['cent'][code]; x0, x1, y0, y1 = GEO['cent'][code + '_bb']
+    spots = {'ca': [(-12, -2), (8, 3), (-25, 4), (18, -4), (0, 6), (-5, -6)], 'fr': [(-1.5, 1.2), (1.8, -1.5), (0.5, 2.2), (-2, -1), (2, 1.5), (0, -2.2)]}[code]
+    dx, dy = spots[(i * 5) % len(spots)]
+    return mxy(cx + dx, cy + dy)
+def blast(cr, x, y, age, sc, seed):
+    """Cartoon explosion where a comet lands: flash, fireball, flying debris, rising smoke."""
+    if age > 2.2: return
+    if age < 0.12: glow(cr, x, y, 420 / sc, (1, 1, 0.9), 0.9 * (1 - age / 0.12))
+    kf = clamp(age / 0.45); fr = (50 + 190 * ease_out(kf)) / sc; fa = clamp(1 - (age - 0.25) / 0.6)
+    if fa > 0:
+        g = cairo.RadialGradient(x, y, 0, x, y, fr); g.add_color_stop_rgba(0, 1, 0.97, 0.75, fa); g.add_color_stop_rgba(0.35, 1, 0.7, 0.15, fa); g.add_color_stop_rgba(0.75, 0.9, 0.25, 0.05, fa * 0.8); g.add_color_stop_rgba(1, 0.4, 0.05, 0, 0)
+        cr.new_path(); cr.arc(x, y, fr, 0, 2 * math.pi); cr.set_source(g); cr.fill()
+    for q in range(18):                                                       # debris chunks with gravity
+        a = (q * 2.39996 + seed) % (2 * math.pi); v = (260 + (q * 37 % 9) * 45) / sc; tt = min(age, 1.1)
+        dx = math.cos(a) * v * tt; dy = -abs(math.sin(a)) * v * tt * 1.1 + 520 / sc * tt * tt
+        al = clamp(1 - age / 1.1)
+        if al <= 0: continue
+        cr.new_path(); cr.arc(x + dx, y + dy, (7 - q % 3 * 2) / sc, 0, 2 * math.pi); cr.set_source_rgba(*((1, 0.6, 0.15) if q % 3 == 0 else (0.25, 0.2, 0.18)), al); cr.fill()
+    for q in range(9):                                                        # smoke billows
+        k = clamp((age - 0.15) / 2.0)
+        if k <= 0: continue
+        a = q / 9 * 2 * math.pi + seed; rr = (40 + 90 * k) / sc; d = (30 + 120 * k) / sc
+        cr.new_path(); cr.arc(x + math.cos(a) * d, y + math.sin(a) * d * 0.6 - 140 * k / sc, rr, 0, 2 * math.pi); cr.set_source_rgba(0.3, 0.3, 0.33, 0.45 * (1 - k)); cr.fill()
+def bandages(cr, x, y, r, n):
+    """n sticking plasters on a ball that has taken hits."""
+    spots = [(0.48, -0.55, 0.6), (-0.55, 0.4, -0.5), (0.2, 0.62, 0.3), (-0.3, -0.62, -0.7)]
+    for j in range(min(n, len(spots))):
+        bx, by, ang = spots[j]
+        cr.save(); cr.translate(x + bx * r, y + by * r); cr.rotate(ang)
+        for rot in (0.7, -0.7):
+            cr.save(); cr.rotate(rot); rrect(cr, -r * 0.3, -r * 0.08, r * 0.6, r * 0.16, r * 0.07); cr.set_source_rgb(0.97, 0.84, 0.66); cr.fill_preserve()
+            cr.set_source_rgba(0.45, 0.3, 0.2, 0.8); cr.set_line_width(max(1.5, r * 0.018)); cr.stroke()
+            rrect(cr, -r * 0.09, -r * 0.08, r * 0.18, r * 0.16, r * 0.03); cr.set_source_rgb(0.9, 0.72, 0.55); cr.fill(); cr.restore()
+        cr.restore()
+def hurt_ball(cr, code, x, y, r, mood, squash, look, t, hit_t=None):
+    """A ball with its wounds; if hit_t is given and recent, it recoils, flashes red and sees stars."""
+    dx = 0.0; flash = 0.0
+    if hit_t is not None and t >= hit_t:
+        a = t - hit_t; dx = math.sin(a * 40) * 26 * max(0, 1 - a / 0.6) + (-1 if look > 0 else 1) * 40 * max(0, 1 - a / 0.9); flash = max(0, 1 - a / 0.5)
+    ball(cr, code, x + dx, y, r, mood, squash, look)
+    bandages(cr, x + dx, y, r, wounds(code, t))
+    if flash > 0: cr.new_path(); cr.arc(x + dx, y, r, 0, 2 * math.pi); cr.set_source_rgba(1, 0.1, 0.05, 0.5 * flash); cr.fill()
+    if hit_t is not None and hit_t <= t < hit_t + 1.6:
+        a = t - hit_t
+        if a < 0.5: emoji(cr, '💥', x + dx, y - r * 0.2, r * 1.6 * pop_k(t, hit_t, 0.2), clamp(1 - a / 0.5))
+        for q in range(3):                                                    # dizzy stars
+            ang = t * 5 + q * 2.09; emoji(cr, '⭐', x + dx + math.cos(ang) * r * 0.8, y - r * 1.15 + math.sin(ang) * r * 0.2, r * 0.3, clamp(1.6 - a))
 def draw_map(cr, t, s):
     cr.set_source_rgb(*OCEAN); cr.paint()                                       # clear: open ocean beyond the map
     cr.save(); sc = apply_cam(cr, t)
@@ -256,6 +321,16 @@ def draw_map(cr, t, s):
             if t >= tw_:
                 kb = clamp((t - tw_) / 0.6)
                 for rr in range(3): cr.new_path(); cr.arc(x1, y1, (40 + 260 * kb + rr * 40) / sc, 0, 2 * math.pi); cr.set_source_rgba(1, 0.85, 0.4, (1 - kb) * 0.8); cr.set_line_width(6 / sc); cr.stroke()
+                blast(cr, x1, y1, t - tw_, sc, s['di'])
+    for tw_, code, i in hits_before(t):                                       # scorch marks stay where the blasts landed
+        x, y = crater_xy(code, i); age = t - tw_; rr = 0.9 * P
+        g = cairo.RadialGradient(x, y, 0, x, y, rr * 1.6); g.add_color_stop_rgba(0, 0.08, 0.05, 0.03, 0.85); g.add_color_stop_rgba(0.55, 0.15, 0.09, 0.05, 0.55); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+        cr.new_path(); cr.arc(x, y, rr * 1.6, 0, 2 * math.pi); cr.set_source(g); cr.fill()
+        ember = clamp(1 - age / 4.0) * (0.6 + 0.4 * math.sin(t * 13 + i))
+        if ember > 0: glow(cr, x, y, rr * 1.2, (1, 0.45, 0.1), 0.7 * ember)
+        for q in range(3):                                                    # lingering smoke wisps
+            ph = (t * 0.35 + q / 3 + i * 0.13) % 1; cr.new_path(); cr.arc(x + math.sin(q * 2 + t) * rr * 0.6, y - ph * rr * 4, rr * (0.5 + ph), 0, 2 * math.pi)
+            cr.set_source_rgba(0.35, 0.35, 0.38, 0.22 * (1 - ph)); cr.fill()
     for code in ASIA + NAM:                                                    # every team country carries its small ball
         x, y = mxy(*GEO['cent'][code]); r = 22 / sc * (1.0 if MODE == 'short' else 0.9)
         ball(cr, code, x, y - abs(math.sin(t * 4 + x)) * 4 / sc, max(r, 6), 'angry', 0, -0.5 if code in ASIA else 0.5)
@@ -283,7 +358,8 @@ def speaker_balls(cr, t, s):
         mood = ('happy' if (d[3] == side) else 'shock') if won else 'angry'
         k = ease_out(prog(t, s['t0'], s['t0'] + 0.35)) if s['kind'] == 'card' else 1
         xx = lerp(-200 if side == 'N' else W + 200, x, k)
-        ball(cr, code, xx, y - e * 26, r, mood, 0.05 * e, 0.6 if side == 'N' else -0.6)
+        hit = win_time(s['di']) if (s['key'].endswith('y') and d[3] != side) else None
+        hurt_ball(cr, code, xx, y - e * 26, r, 'sad' if (hit is not None and t >= hit + 0.6) else mood, 0.05 * e, 0.6 if side == 'N' else -0.6, t, hit)
         rrect(cr, xx - 130, y + r + 14, 260, 54, 27); cr.set_source_rgb(*col); cr.fill(); ptext(cr, C[code][0], xx, y + r + 52, fit(cr, C[code][0], 30, 240), WHITE, 1, fam='Poppins ExtraBold', sw=0, shadow=False)
 def stat_panel(cr, t, s):
     i = s['di']; d = duel_of(i); vals, labs = d[8], d[9]
@@ -385,31 +461,49 @@ def battle_overlay(cr, t, s):
     if t >= tv: slam(cr, 'vs', W / 2, (680 if MODE == 'short' else 300), 90, GOLD, t, tv)
     if t >= tv + 0.3: slam(cr, TN, W * (0.5 if MODE == 'short' else 0.24), (800 if MODE == 'short' else 300), 140 if MODE == 'short' else 112, N_C, t, tv + 0.3, maxw=W - 80)
     if t >= tw_: slam(cr, 'THE ATLANTIC IS THE BATTLEFIELD', W / 2, (960 if MODE == 'short' else 470), 70, WHITE, t, tw_, maxw=W - 80)
+def tease_overlay(cr, t, s):
+    cr.set_source_rgba(0, 0, 0, 0.35); cr.paint()
+    yb = 560 if MODE == 'short' else 300
+    ptext(cr, f'{TIE} — {TIE}', W / 2, yb, 170, WHITE, pop_k(t, s['l0']), sw=16)
+    td = at(s, 'decider') - 0.1
+    if t >= td: slam(cr, 'FINAL DECIDER', W / 2, yb + 170, 110, GOLD, t, td, maxw=W - 80)
+    tm = at(s, 'military') - 0.1
+    if t >= tm:
+        kk = pop_k(t, tm, 0.3); cr.save(); cr.translate(W / 2, yb + 300); cr.scale(kk, kk); cr.rotate(-0.03)
+        rrect(cr, -380, -70, 760, 110, 26); cr.set_source_rgb(0.75, 0.1, 0.1); cr.fill(); ptext(cr, 'MILITARY BUDGET', 0, 18, fit(cr, 'MILITARY BUDGET', 72, 700), WHITE, 1, sw=0, shadow=False); cr.restore()
+        emoji(cr, '🪖', W / 2 - 300, yb + 440, 120 * kk, 1); emoji(cr, '💣', W / 2 + 300, yb + 440, 120 * kk, 1)
+    ta = at(s, 'after') - 0.1
+    if t >= ta: ptext(cr, 'AFTER THIS QUICK BREAK', W / 2, yb + 560, fit(cr, 'AFTER THIS QUICK BREAK', 58, W - 160), WHITE, pop_k(t, ta), sw=9); emoji(cr, '⏩', W / 2, yb + 650, 90 * pop_k(t, ta), 1)
+    for side, code, x in (('N', 'ca', 170 if MODE == 'short' else 230), ('A', 'fr', W - (170 if MODE == 'short' else 230))):
+        hurt_ball(cr, code, x, H - (560 if MODE == 'short' else 230), 110, 'angry', 0, 0.6 if side == 'N' else -0.6, t)
 def end_overlay(cr, t, s):
     if s['kind'] in ('end1', 'end2'):
         code = s['who']; col = A_C if code in ASIA else N_C; y = H - (640 if MODE == 'short' else 330)
         e = 0.0
         for a_, b_, _ in s['words']:
             if a_ - 0.02 <= t <= b_ + 0.05: e = max(e, math.sin(math.pi * clamp((t - a_) / max(0.12, min(0.3, b_ - a_)))))
-        ball(cr, code, W / 2, y - e * 30, 210 if MODE == 'short' else 170, 'shock' if s['kind'] == 'end1' else 'happy', 0.05 * e, 0)
+        hurt_ball(cr, code, W / 2, y - e * 30, 210 if MODE == 'short' else 170, 'happy' if code == 'fr' else 'sad', 0.05 * e, 0, t)
         if s['kind'] == 'end1':
-            tt = at(s, NUMW[TIE].capitalize())
-            if t >= tt: ptext(cr, f'{TIE} — {TIE}', W / 2, (640 if MODE == 'short' else 380), 150, WHITE, pop_k(t, tt), sw=16)
+            tt = at(s, 'Four')
+            if t >= tt: ptext(cr, '4 — 3', W / 2, (640 if MODE == 'short' else 380), 150, WHITE, pop_k(t, tt), sw=16)
+            tv = at(s, 'Vive') - 0.1
+            if t >= tv: emoji(cr, '🏆', W / 2 + 250, y - 230, 150 * pop_k(t, tv), 1); emoji(cr, '🇫🇷', W / 2 - 250, y - 230, 130 * pop_k(t, tv), 1)
         else:
-            tc = at(s, 'comments') - 0.1
-            if t >= tc: emoji(cr, '💬', W / 2 + 260, y - 220, 140 * pop_k(t, tc), 1)
+            tr = at(s, 'rematch') - 0.1
+            if t >= tr: emoji(cr, '🤕', W / 2 + 250, y - 230, 140 * pop_k(t, tr), 1)
         return
     cr.set_source_rgba(0, 0, 0, 0.45); cr.paint()
-    slam(cr, "IT'S A TIE!", W / 2, (470 if MODE == 'short' else 210), 140, GOLD, t, s['t0'])
-    ptext(cr, f'{TN}  {TIE} — {TIE}  {TA}', W / 2, (590 if MODE == 'short' else 300), 56, WHITE, 1, sw=9)
-    tl = at(s, 'liked') - 0.15
-    if t >= tl: kk = pop_k(t, tl); cr.save(); cr.translate(W / 2, (700 if MODE == 'short' else 390)); cr.scale(kk, kk); ptext(cr, 'MOST-LIKED COMMENT WINS!', 0, 0, 60, WHITE, 1, sw=9); cr.restore()
+    slam(cr, 'FRANCE WINS!', W / 2, (470 if MODE == 'short' else 210), 140, A_C, t, s['t0'], maxw=W - 80)
+    ptext(cr, f'{TA}  4 — 3  {TN}', W / 2, (590 if MODE == 'short' else 300), 56, WHITE, 1, sw=9)
+    tl = at(s, 'agree') - 0.15
+    if t >= tl: kk = pop_k(t, tl); cr.save(); cr.translate(W / 2, (700 if MODE == 'short' else 390)); cr.scale(kk, kk); ptext(cr, 'DO YOU AGREE?', 0, 0, 64, WHITE, 1, sw=9); emoji(cr, '🤔', 330, -20, 90, 1); cr.restore()
     tc = at(s, 'Comment') - 0.1
     if t >= tc:
         for j, (team, nm, col) in enumerate(((NAM, 'TEAM CANADA', N_C), (ASIA, 'TEAM FRANCE', A_C))):
             k = pop_k(t, tc + j * 0.25, 0.3); x = W * (0.27 + 0.46 * j); y = (1000 if MODE == 'short' else 610)
             cr.save(); cr.translate(x, y); cr.scale(k, k); rrect(cr, -240, -150, 480, 300, 34); cr.set_source_rgba(*col, 0.35); cr.fill_preserve(); cr.set_source_rgb(*col); cr.set_line_width(7); cr.stroke()
-            for q, c in enumerate(team): ball(cr, c, 0, -30 - abs(math.sin(t * 5 + q + j)) * 10, 85, 'angry', 0, 0)
+            if team == ASIA: emoji(cr, '🏆', 190, -120, 80, 1)
+            for q, c in enumerate(team): hurt_ball(cr, c, 0, -30 - abs(math.sin(t * 5 + q + j)) * 10, 85, 'happy' if c == 'fr' else 'angry', 0, 0, t)
             ptext(cr, nm, 0, 100, fit(cr, nm, 44, 440), WHITE, 1, sw=7); cr.restore()
     ts_ = at(s, 'subscribe') - 0.1
     if t >= ts_: S.subscribe(cr, t, ts_, W / 2 - 60, (1380 if MODE == 'short' else 880), 1.0)
@@ -423,6 +517,7 @@ def frame_core(cr, t):
     draw_map(cr, t, s)
     if s['kind'] == 'hook': hook_overlay(cr, t, s)
     elif s['kind'] == 'battle': battle_overlay(cr, t, s)
+    elif s['kind'] == 'tease': tease_overlay(cr, t, s)
     elif s['kind'] in ('end1', 'end2', 'cta'): end_overlay(cr, t, s)
     else:
         speaker_balls(cr, t, s)
@@ -434,7 +529,7 @@ def frame_core(cr, t):
     if fo > 0: cr.set_source_rgba(0, 0, 0, fo); cr.paint()
 def frame(cr, t):
     idx = next((n for n, x in enumerate(SEGS) if x['t0'] <= t < x['t1']), len(SEGS) - 1); s = SEGS[idx]; dt = t - s['t0']
-    if idx > 0 and dt < 0.14 and s['kind'] in ('card', 'ad', 'adclip', 'end1', 'battle'):      # whip-pan into big moments
+    if idx > 0 and dt < 0.14 and s['kind'] in ('card', 'ad', 'adclip', 'end1', 'battle', 'tease'):      # whip-pan into big moments
         if 'surf' not in TMP: TMP['surf'] = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
         sf = TMP['surf']; c2 = cairo.Context(sf); c2.set_operator(cairo.OPERATOR_CLEAR); c2.paint(); c2.set_operator(cairo.OPERATOR_OVER); frame_core(c2, t); sf.flush()
         k = 1 - dt / 0.14; sgn = -1 if idx % 2 else 1; cr.set_source_rgb(0, 0, 0); cr.paint()
@@ -465,8 +560,8 @@ def main():
     for t0, sig in audio: i = int(t0 * SR); v[i:i + len(sig)] += sig[:n - i]
     ev = [('boom', 0.0)]
     for s in SEGS:
-        if s['kind'] in ('card', 'ad', 'adclip', 'battle'): ev.append(('whoosh', max(0, s['t0'] - 0.25)))
-        if s['kind'] == 'line' and s['key'].endswith('y'): tw_ = win_time(s['di']); ev += [('whoosh', tw_ - 0.9), ('boom', tw_), ('ding', tw_ + 0.05)]
+        if s['kind'] in ('card', 'ad', 'adclip', 'battle', 'tease'): ev.append(('whoosh', max(0, s['t0'] - 0.25)))
+        if s['kind'] == 'line' and s['key'].endswith('y'): tw_ = win_time(s['di']); ev += [('whoosh', tw_ - 0.9), ('boom', tw_), ('boom', tw_ + 0.14), ('ding', tw_ + 0.4)]
     S.W, S.H, S.SR = W, H, SR   # one sample rate for voices and mix (was 44.1k vs 48k)
     S.write_wav(f'{OUT}/mix.wav', S.sfx_track(dur, ev, v, 0.0))
     nfr = int(dur * FPS); workers = os.cpu_count() or 4; b = np.linspace(0, nfr, workers * 3 + 1).astype(int)
