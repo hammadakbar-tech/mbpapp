@@ -60,6 +60,6 @@ Pinned comment: `🎮 Download SPARKWIT, our free trivia game! Link in bio 👆`
 - **Size:** metropolitan France ~551,700 km² (INSEE); about 644,000 km² with the overseas regions. Canada 9.98M km² (Statistics Canada), the 2nd largest country.
 - **People:** France 68.6M, Jan 2025, including overseas (INSEE). Canada ~41.5M (Statistics Canada, 2025).
 - **Coastline (CIA World Factbook):** Canada 202,080 km, the longest on Earth. France 4,853 km (3,427 km for the mainland).
-- **Men's World Cup:** France won in 1998 and 2018. Canada has none.
-- **Men's Olympic ice hockey:** Canada 9 golds (1920, 1924, 1928, 1932, 1948, 1952, 2002, 2010, 2014). France none. Canada's women have 5 more.
+- **Men's World Cup:** France won in 1998 and 2018. Canada has none. (Spain won the 2026 final, so France is still on 2.)
+- **Men's Olympic ice hockey:** Canada 9 golds (1920, 1924, 1928, 1932, 1948, 1952, 2002, 2010, 2014). France none. The USA beat Canada 2–1 in overtime in the 2026 final, so Canada is still on 9. Canada's women have 5 more.
 - **Life expectancy:** France ~82.9 (INSEE 2024). Canada ~81.7 (Statistics Canada 2023).
