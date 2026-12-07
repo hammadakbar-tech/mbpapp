@@ -32,6 +32,7 @@ LINES = [
     ('c3', None, "Round three: tourists. Thailand versus Cambodia!"),
     ('r3a', 'TB', "About six point seven million tourists. And Angkor Wat!"),
     ('r3b', 'TA', "About thirty five million a year! Sawasdee!"),
+    ('ad', None, "Quick break! How quick is your wit? Play Sparkwit, the fast trivia quiz game. Download it free, link in bio!"),
     ('c4', None, "Round four: coastline. Malaysia versus Laos!"),
     ('r4a', 'TB', "Coastline? Zero. I'm landlocked!"),
     ('r4b', 'TA', "Four thousand six hundred and seventy five kilometres!"),
@@ -58,7 +59,7 @@ SHOTS = {
 C.BEATS = [(k, s, None, None, None, None, None) for k, _, s in LINES]; C.HOOK = ('h1', 'h2', 'h3')
 C.SAY = {None: {}}
 C.HOT = ('tigers', 'dragons', 'tie', 'liked', 'comment', 'subscribe', 'winner', 'wins')
-C.TAIL_OVERRIDE = {'h1': 0.12, 'h2': 0.15, 'h3': 0.3, 'title': 0.5, 'e1': 0.3, 'e2': 0.35, 'cta': 3.6, **{f'c{i}': 0.15 for i in range(1, NR + 1)},
+C.TAIL_OVERRIDE = {'ad': 1.0, 'h1': 0.12, 'h2': 0.15, 'h3': 0.3, 'title': 0.5, 'e1': 0.3, 'e2': 0.35, 'cta': 3.6, **{f'c{i}': 0.15 for i in range(1, NR + 1)},
                    **{k: 0.25 for k, s, _ in LINES if s and k[0] == 'r'}, **{RD[i][2][0]: 1.0 for i in RD}}
 ''' + s[j:]
 s = s.replace("VOICE_OF = {C.say(k, s): (VOICE[sp] if sp else NARR) for k, sp, s in LINES}",

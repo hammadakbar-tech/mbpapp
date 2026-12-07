@@ -1,7 +1,9 @@
-# Posting kit: ASEAN Derby 4v4: Team Tigers 🇵🇭🇻🇳🇹🇭🇲🇾 vs Team Dragons 🇮🇩🇸🇬🇰🇭🇱🇦 (9:16 Short, 1:46)
+# Posting kit: ASEAN Derby 4v4: Team Tigers 🇵🇭🇻🇳🇹🇭🇲🇾 vs Team Dragons 🇮🇩🇸🇬🇰🇭🇱🇦 (9:16 Short, 1:55)
 Six head-to-head duels; every country fights. The Tigers lead 3–1, the Dragons come back to **3–3**, and **the most-liked comment decides the winner**.
 
 **What's new in this video:**
+- **Ad break for your app (0:56–1:05, after Round 3 at 2–1):** "Quick break! How quick is your wit? Play Sparkwit, the fast trivia quiz game. Download it free, link in bio!" It shows the Sparkwit icon, a phone mock-up with a geography question, *DOWNLOAD FREE* and *LINK IN BIO*.
+- **Split-screen stat backgrounds:** the two duelling countries' scenes side by side with a neon divider, a sweeping spotlight and sparks. They change every duel.
 - **8 country backgrounds:** a Philippine beach, Vietnam rice terraces, golden Thai temples, Kuala Lumpur's twin towers at night, an Indonesian volcano, Marina Bay at night, Angkor Wat at dawn, and Laos's Mekong with a golden stupa.
 - **Real camera feel:** handheld sway and breathing zoom on every shot, a soft out-of-focus background behind each speaker, and motion-blurred whip-pans on every cut.
 - **Duel cards:** the two duelists slide in before each round ("THAILAND vs CAMBODIA").
@@ -84,3 +86,18 @@ On-screen text for the first 3 s: `ASEAN DERBY 4v4 🐯 vs 🐉`
 - **Tourists (2024, approx.):** Thailand ~35M; Cambodia ~6.7M.
 - **GDP per person (IMF 2024, approx.):** Philippines ~US$4,000; Singapore ~US$90,000.
 - **Active volcanoes:** Thailand 0; Indonesia ~127.
+
+## Promoting Sparkwit (your app)
+App link: https://play.google.com/store/apps/details?id=com.sparkwit.app
+
+**Put the link where "link in bio" points:**
+- **YouTube:** Studio → Customisation → Basic info → **Links** → add *"🎮 Sparkwit: Trivia Quiz Game"* with the Play Store link. It shows on your channel header.
+- **Every Short and long video:** add this line to the description and the pinned comment:
+```
+🎮 Think you know geography? Play SPARKWIT, our free trivia quiz game 👉 https://play.google.com/store/apps/details?id=com.sparkwit.app
+```
+  Links in Shorts descriptions aren't clickable, which is why the video says "link in bio". In long videos (and their pinned comments) the link *is* clickable, so put it near the top.
+- **TikTok:** a bio link needs 1,000 followers on a personal account (Business accounts can add one sooner). Until then, write "Sparkwit on Google Play 🎮" in the bio and put the link in a pinned comment.
+- **Facebook:** Page → Edit details → **Website**, plus the link in the Reel caption.
+
+**Disclosure:** it's your own app, so this is self-promotion, not a paid sponsorship. YouTube's "paid promotion" box is for when someone pays you, so you can leave it unticked.
