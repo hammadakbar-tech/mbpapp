@@ -45,7 +45,7 @@ AD_AFTER = 6                                     # 3-3, then 'final decider afte
 NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 TIE = 3
 HOOK = [('ph', "Vietnam! Part two! War mode, let's go!", 'War', 'WAR MODE!'), ('vn', "You won last time. Not today!", 'Not', 'REVENGE!')]
-BATTLE = "Philippines versus Vietnam, part two. The sea is the battlefield!"
+BATTLE = "Philippines versus Vietnam, part two. Seven rounds. War mode!"
 TEASE = "Three all! The final decider, Olympic gold medals, is right after this quick break!"
 END = [('ph', "Four, three! Salamat, Vietnam!"), ('vn', "Good game… part three?")]
 CTA = "The Philippines wins again! Do you agree? Comment your team, and subscribe!"
@@ -127,13 +127,42 @@ def voice_line(text, voice, rate):
 
 # ---------- timeline ----------
 SEGS = []
+def envelope(sig):
+    """Mouth-opening curve from the voice itself: RMS every 10 ms (25 ms window), scaled 0..1 per line."""
+    hop, win = SR // 100, int(SR * 0.025); n = max(1, len(sig) // hop)
+    rms = np.array([np.sqrt(np.mean(sig[i * hop:i * hop + win] ** 2)) if i * hop < len(sig) else 0 for i in range(n)])
+    ref = np.percentile(rms, 95) + 1e-9; e = np.clip(rms / ref, 0, 1) ** 0.7
+    e[e < 0.12] = 0                                                          # silence between words: mouth closes
+    return e
+def lip(s, t):
+    """How open the speaker's mouth is at time t (mouth leads the sound by 30 ms, like real speech)."""
+    e = s.get('env')
+    if e is None or not len(e): return 0.0
+    i = int((t + 0.03 - s['l0']) * 100)
+    if i < 0 or i >= len(e): return 0.0
+    return float(max(e[max(0, i - 1):i + 2]))
+def draw_mouth(cr, x, y, r, o, mood='angry', look=0.0):
+    """A countryball mouth: closed (line, smile or frown) between sounds, an open talking mouth on the voice."""
+    mx, my = x + look * r * 0.1, y + r * 0.38; cr.save(); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    if o < 0.08:
+        cr.new_path()
+        if mood == 'happy': cr.arc(mx, my - r * 0.1, r * 0.17, 0.25 * math.pi, 0.75 * math.pi)
+        elif mood in ('sad', 'shock'): cr.arc(mx, my + r * 0.12, r * 0.14, 1.25 * math.pi, 1.75 * math.pi)
+        else: cr.move_to(mx - r * 0.12, my); cr.line_to(mx + r * 0.12, my)
+        cr.set_source_rgb(0, 0, 0); cr.set_line_width(max(2.5, r * 0.05)); cr.stroke(); cr.restore(); return
+    w, h = r * (0.16 + 0.1 * o), r * (0.05 + 0.22 * o)
+    cr.save(); cr.translate(mx, my); cr.scale(w, h); cr.new_path(); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore()
+    cr.set_source_rgb(0.28, 0.03, 0.06); cr.fill_preserve(); cr.save(); cr.clip()
+    cr.new_path(); cr.arc(mx, my + h * 0.95, w * 0.75, 0, 2 * math.pi); cr.set_source_rgb(0.92, 0.38, 0.45); cr.fill(); cr.restore()
+    cr.save(); cr.translate(mx, my); cr.scale(w, h); cr.new_path(); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore()
+    cr.set_source_rgb(0, 0, 0); cr.set_line_width(max(2.5, r * 0.045)); cr.stroke(); cr.restore()
 def build():
     os.makedirs(OUT, exist_ok=True); segs, audio, t = [], [], 0.0
     def say(key, who, txt, tail, **kw):
         nonlocal t
         v, r = (C[who][2], '+4%') if who else NARR
         sig, words = voice_line(txt, v, r); sig = sig.astype(float); sig = sig / max(1e-6, np.abs(sig).max()) * 0.9
-        segs.append(dict(key=key, who=who, text=txt, t0=t, l0=t, l1=t + len(sig) / SR, words=[(t + a, t + b, x) for a, b, x in words], **kw))
+        segs.append(dict(key=key, who=who, text=txt, t0=t, l0=t, l1=t + len(sig) / SR, words=[(t + a, t + b, x) for a, b, x in words], env=envelope(sig), **kw))
         audio.append((t, sig)); t += len(sig) / SR + tail; segs[-1]['t1'] = t
     say('h1', HOOK[0][0], HOOK[0][1], 0.1, kind='hook')
     say('h2', HOOK[1][0], HOOK[1][1], 0.1, kind='hook')
@@ -297,15 +326,6 @@ def draw_map(cr, t, s):
     cr.set_source_rgb(*OCEAN); cr.paint()                                       # clear: open ocean beyond the map
     cr.save(); sc = apply_cam(cr, t)
     cr.set_source_surface(GEO['map'], 0, 0); cr.paint()
-    fx = front_x(t); fxp, _ = mxy(fx, 0)
-    for side, col in ((0, A_C), (1, N_C)):                                     # territory tint either side of the front
-        cr.rectangle(0 if side == 0 else fxp, 0, fxp if side == 0 else MW - fxp, MH); cr.set_source_rgba(*col, 0.10); cr.fill()
-    for w_, a in ((40, 0.15), (16, 0.45), (6, 1.0)):                          # glowing wavy front line
-        cr.new_path()
-        for k in range(60):
-            la = LAT1 - k * (LAT1 - LAT0) / 59; x, y = mxy(fx + 1.2 * math.sin(k * 0.6 + t * 3), la)
-            (cr.move_to if k == 0 else cr.line_to)(x, y)
-        cr.set_source_rgba(1, 0.9, 0.5, a); cr.set_line_width(w_ / sc * 0.5 if sc < 1 else w_); cr.stroke()
     if s.get('di'):
         d = duel_of(s['di'])
         for code, col in ((d[0], A_C), (d[1], N_C)):                          # pulsing highlight on the two duellists
@@ -342,24 +362,20 @@ def hud(cr, t):
     rrect(cr, x0, top, wd, 120, 30); cr.set_source_rgba(*NAVY, 0.88); cr.fill()
     for xx, col, nm, sc_ in ((x0 + wd * 0.2, N_C, TN, n), (x0 + wd * 0.8, A_C, TA, a)):
         ptext(cr, nm, xx, top + 42, 32, col, 1, fam='Poppins ExtraBold', sw=0, shadow=False); ptext(cr, str(sc_), xx, top + 104, 58, WHITE, 1, sw=0, shadow=False)
-    mx = x0 + wd * 0.5; rr = (n - a) / max(1, TIE) * wd * 0.12                  # front-line meter
-    rrect(cr, mx - wd * 0.18, top + 66, wd * 0.36, 16, 8); cr.set_source_rgba(1, 1, 1, 0.15); cr.fill()
-    cr.new_path(); cr.arc(mx + rr, top + 74, 13, 0, 6.3); cr.set_source_rgb(*GOLD[:3]); cr.fill()
-    ptext(cr, 'FRONT LINE', mx, top + 50, 22, GOLD, 1, fam='Poppins ExtraBold', sw=0, shadow=False)
+    mx = x0 + wd * 0.5; ptext(cr, 'WAR MODE', mx, top + 50, 26, GOLD, 1, fam='Poppins ExtraBold', sw=0, shadow=False); ptext(cr, 'VS', mx, top + 100, 44, WHITE, 1, sw=0, shadow=False)
 def speaker_balls(cr, t, s):
     d = duel_of(s['di']); speak = s['who'] if s['kind'] == 'line' else None
     y = H - (560 if MODE == 'short' else 230); r = 120 if MODE == 'short' else 105
     for side, code, col, x in (('N', d[1], N_C, 170 if MODE == 'short' else 190), ('A', d[0], A_C, W - (170 if MODE == 'short' else 190))):
-        e = 0.0
-        if speak == code:
-            for a_, b_, _ in s['words']:
-                if a_ - 0.02 <= t <= b_ + 0.05: e = max(e, math.sin(math.pi * clamp((t - a_) / max(0.12, min(0.3, b_ - a_)))))
+        e = lip(s, t) if speak == code else 0.0
         won = t >= win_time(s['di']) and s['key'].endswith('y')
         mood = ('happy' if (d[3] == side) else 'shock') if won else 'angry'
         k = ease_out(prog(t, s['t0'], s['t0'] + 0.35)) if s['kind'] == 'card' else 1
         xx = lerp(-200 if side == 'N' else W + 200, x, k)
         hit = win_time(s['di']) if (s['key'].endswith('y') and d[3] != side) else None
-        hurt_ball(cr, code, xx, y - e * 26, r, 'sad' if (hit is not None and t >= hit + 0.6) else mood, 0.05 * e, 0.6 if side == 'N' else -0.6, t, hit)
+        md = 'sad' if (hit is not None and t >= hit + 0.6) else mood
+        hurt_ball(cr, code, xx, y - e * 14, r, md, 0.03 * e, 0.6 if side == 'N' else -0.6, t, hit)
+        if speak == code: draw_mouth(cr, xx, y - e * 14, r, e, md, 0.6 if side == 'N' else -0.6)
         rrect(cr, xx - 130, y + r + 14, 260, 54, 27); cr.set_source_rgb(*col); cr.fill(); ptext(cr, C[code][0], xx, y + r + 52, fit(cr, C[code][0], 30, 240), WHITE, 1, fam='Poppins ExtraBold', sw=0, shadow=False)
 def stat_panel(cr, t, s):
     i = s['di']; d = duel_of(i); vals, labs = d[8], d[9]
@@ -448,19 +464,17 @@ def draw_adclip(cr, t, s):
 def hook_overlay(cr, t, s):
     code = s['who']; col = A_C if code in ASIA else N_C; hk = next(h for h in HOOK if h[0] == code)
     y = H - (620 if MODE == 'short' else 300); r = 200 if MODE == 'short' else 160; x = W / 2 if MODE == 'short' else (W * 0.7 if code in ASIA else W * 0.3)
-    e = 0.0
-    for a_, b_, _ in s['words']:
-        if a_ - 0.02 <= t <= b_ + 0.05: e = max(e, math.sin(math.pi * clamp((t - a_) / max(0.12, min(0.3, b_ - a_)))))
-    ball(cr, code, x, y - e * 30, r, 'angry', 0.05 * e, 0)
+    e = lip(s, t)
+    ball(cr, code, x, y - e * 16, r, 'angry', 0.03 * e, 0); draw_mouth(cr, x, y - e * 16, r, e, 'angry', 0)
     rrect(cr, x - 150, y + r + 16, 300, 60, 30); cr.set_source_rgb(*col); cr.fill(); ptext(cr, C[code][0], x, y + r + 58, 36, WHITE, 1, fam='Poppins ExtraBold', sw=0, shadow=False)
     tl = at(s, hk[2])
     if t >= tl - 0.1: slam(cr, hk[3], W / 2, (700 if MODE == 'short' else 470), 130 if MODE == 'short' else 120, col, t, tl - 0.1, maxw=W - 80)
 def battle_overlay(cr, t, s):
-    tw_ = at(s, 'sea') - 0.1; tv = at(s, 'versus') - 0.1
+    tw_ = at(s, 'Seven') - 0.1; tv = at(s, 'versus') - 0.1
     slam(cr, TA, W * (0.5 if MODE == 'short' else 0.76), (560 if MODE == 'short' else 300), 140 if MODE == 'short' else 112, A_C, t, s['t0'] + 0.05)
     if t >= tv: slam(cr, 'vs', W / 2, (680 if MODE == 'short' else 300), 90, GOLD, t, tv)
     if t >= tv + 0.3: slam(cr, TN, W * (0.5 if MODE == 'short' else 0.24), (800 if MODE == 'short' else 300), 140 if MODE == 'short' else 112, N_C, t, tv + 0.3, maxw=W - 80)
-    if t >= tw_: slam(cr, 'THE SEA IS THE BATTLEFIELD', W / 2, (960 if MODE == 'short' else 470), 70, WHITE, t, tw_, maxw=W - 80)
+    if t >= tw_: slam(cr, '7 ROUNDS · WAR MODE', W / 2, (960 if MODE == 'short' else 470), 70, WHITE, t, tw_, maxw=W - 80)
 def tease_overlay(cr, t, s):
     cr.set_source_rgba(0, 0, 0, 0.35); cr.paint()
     yb = 560 if MODE == 'short' else 300
@@ -479,10 +493,8 @@ def tease_overlay(cr, t, s):
 def end_overlay(cr, t, s):
     if s['kind'] in ('end1', 'end2'):
         code = s['who']; col = A_C if code in ASIA else N_C; y = H - (640 if MODE == 'short' else 330)
-        e = 0.0
-        for a_, b_, _ in s['words']:
-            if a_ - 0.02 <= t <= b_ + 0.05: e = max(e, math.sin(math.pi * clamp((t - a_) / max(0.12, min(0.3, b_ - a_)))))
-        hurt_ball(cr, code, W / 2, y - e * 30, 210 if MODE == 'short' else 170, 'happy' if code == 'ph' else 'sad', 0.05 * e, 0, t)
+        e = lip(s, t); md = 'happy' if code == 'ph' else 'sad'
+        hurt_ball(cr, code, W / 2, y - e * 16, 210 if MODE == 'short' else 170, md, 0.03 * e, 0, t); draw_mouth(cr, W / 2, y - e * 16, 210 if MODE == 'short' else 170, e, md, 0)
         if s['kind'] == 'end1':
             tt = at(s, 'Four')
             if t >= tt: ptext(cr, '4 — 3', W / 2, (640 if MODE == 'short' else 380), 150, WHITE, pop_k(t, tt), sw=16)

@@ -1,4 +1,4 @@
-# SEO posting kit: PHILIPPINES vs VIETNAM, PART 2 · WAR MODE (Short, 9:16, 1:42)
+# SEO posting kit: PHILIPPINES vs VIETNAM, PART 2 · WAR MODE (Short, 9:16, 1:43)
 
 **Files:** `philippines-vs-vietnam-part-2.mp4` · cover `cover-9x16.png` (no spoiler)
 **Follows Part 1** (`philippines-vs-vietnam`), where the Philippines won 5–3 and asked "Should I go war mode?". Part 2 answers it.
@@ -9,8 +9,9 @@
 - **Hook:**
   - 🇵🇭 "Vietnam! Part two! **War mode**, let's go!"
   - 🇻🇳 "You won last time. **Not today!**" (REVENGE!)
-  - Narrator: "The sea is the battlefield!"
-- **The duels:** every win fires a comet that **blasts** the other side, the camera shakes, and the loser **gets hurt** (bandages, dizzy stars). The scar stays on the map.
+  - Narrator: "Seven rounds. War mode!"
+- **Lip-sync:** every speaking ball has an animated mouth driven by its own voice audio, so it opens on the sounds and closes in the pauses.
+- **The duels:** every win fires a comet that **blasts** the other side, the camera shakes, and the loser **gets hurt** (bandages, dizzy stars). The scar stays on the country.
 - **3–3 cliffhanger:** "The final decider, Olympic gold medals, is right after this quick break!" → the **Sparkwit ad** → the decider.
 - **Result:** Philippines **4–3**. Vietnam: "Good game… part three?", which sets up Part 3.
 
