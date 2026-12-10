@@ -36,12 +36,14 @@
 
 **Description:**
 ```
-Philippines vs Vietnam PART 2 ⚔️ WAR MODE! Vietnam wants revenge 😤 Size, Miss Universe, mountains, coconuts, exports and money sent home… 3–3! Then OLYMPIC GOLDS decide it 🥇 Who wins the rematch? Do you agree? Comment 👇
+Philippines vs Vietnam PART 2 ⚔️ WAR MODE! Vietnam wants revenge 😤 Size, Miss Universe, mountains, coconuts, exports and money sent home… it's 3–3! Then OLYMPIC GOLD MEDALS decide it 🥇 Who wins the rematch? Do you agree? Comment 👇
+
+🇵🇭🇦🇺 Watch the FULL Philippines & Australia World Tour, every battle in order, on the playlist 👉 https://www.youtube.com/playlist?list=PLTThsPBcciaY
 
 🎮 Play SPARKWIT, our free trivia quiz game 👉 https://play.google.com/store/apps/details?id=com.sparkwit.app
 
-▶️ Watch Part 1 first (link in the related video)!
-🇵🇭 War mode = the Philippine flag with RED on top, the wartime flag under Philippine law.
+▶️ Missed Part 1? It's in the related video above!
+🇵🇭 War mode = the Philippine flag flown with RED on top, the wartime flag under Philippine law.
 📊 Facts: CIA World Factbook, Miss Universe, FAO, GSO Vietnam, PSA, BSP, IOC.
 🔔 Subscribe to GeoBall Wars: countries battle, YOU pick the winner!
 
@@ -55,7 +57,7 @@ Philippines vs Vietnam,Vietnam vs Philippines,Philippines vs Vietnam part 2,coun
 
 **Other settings:**
 - **Related video:** **Part 1** (*Philippines vs Vietnam*). Part 2 viewers who missed it will tap back, and both videos gain views.
-- **Playlist:** create **"Philippines vs Vietnam"** with Part 1 and Part 2 in order. Later parts can be added as they come.
+- **Playlist:** add it to the **Philippines & Australia World Tour** playlist (https://www.youtube.com/playlist?list=PLTThsPBcciaY), straight after Part 1.
 - **Category:** Education · **Audience:** not made for kids · **Altered or synthetic content:** No (a clear cartoon).
 - **Part 1 update:** pin a comment on Part 1 saying `⚔️ PART 2 (WAR MODE) IS OUT! 👉 [link]`.
 - **Vietnamese translation:**
